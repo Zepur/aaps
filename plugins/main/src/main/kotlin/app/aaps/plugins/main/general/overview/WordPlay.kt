@@ -17,7 +17,7 @@ class WordPlay {
         val nounPlural = getNoun()
         val nounPlural2 = getNoun()
         val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb, ${getInterimWord()} $nounPlural2 $transVerb2"
-        val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle ${getAdverb()} $verbSingle$nounMulti, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
+        val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle $verbSingle$nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
         val setup3 = "$linkingVerb ${getDojective()} about $adjective $nounPlural"
         val setup4 = "$articleRandom $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2"
         val setup5 = "$articleRandom $nounSingle is what $nounPlural need in order to $transVerb2 ${getNounAmount()} $nounPlural2"
@@ -349,7 +349,7 @@ class WordPlay {
 
     fun getStarterWord(): String {
         val wordList: List<String> = listOf(
-            "Breaking news!", "This just in:", "Did you know", "For the first time ever,", "And now,", "Well...", "", "Have you noticed that"
+            "Breaking news!", "This just in:", "Did you know", "For the first time ever,", "And now,", "Well...", "Here's a secret for you:", "Have you noticed that"
         )
         return wordList.random()
     }
