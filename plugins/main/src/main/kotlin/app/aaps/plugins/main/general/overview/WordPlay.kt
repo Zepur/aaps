@@ -16,7 +16,7 @@ class WordPlay {
         val (nameableArticle, nameableNoun) = getNameableNounSingular()
         val nounPlural = getNoun()
         val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb, ${getInterimWord()} ${getNoun()} $transVerb2"
-        val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle ${getAdverb()} $verbSingle$nounMulti, ${getInterimWord()} $nounPlural $transVerb2 $nounSingle2"
+        val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle ${getAdverb()} $verbSingle$nounMulti, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural"
         val setup3 = "$linkingVerb ${getDojective()} about $adjective $nounPlural"
         val setup4 = "$articleRandom $nounSingle can turn $nounPlural into ${getNounAmount()} ${getNoun()}"
         val setup5 = "$articleRandom $nounSingle is what $nounPlural need in order to $transVerb2 ${getNounAmount()} ${getNoun()}"
