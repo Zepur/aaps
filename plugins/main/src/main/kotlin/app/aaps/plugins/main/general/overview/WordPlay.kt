@@ -17,10 +17,14 @@ class WordPlay {
         val nounPlural = getNoun()
         val nounPlural2 = getNoun()
         val setup2Adj = listOf("$goodAdjArticle $goodAdj", article).random()
+        val setup15Adj1 = listOf("$goodAdjArticle $goodAdj", article).random()
+        val setup15Adj2 = listOf("$goodAdjArticle $goodAdj", article).random()
+        val setup15Adj3 = listOf("$goodAdjArticle $goodAdj", article).random()
+        val setup15Adj4 = listOf("$goodAdjArticle $goodAdj", article).random()
         val setup1 = "!!!! ${getStarterWord()} $adjective $nounPlural $transVerb ${getNoun()}, ${getInterimWord()} $nounPlural2 $transVerb2 $setup2Adj $nounSingle"
         val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle $verbSingle$nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
         val setup3 = "$linkingVerb ${getDojective()} about ${getNounAmount()} $adjective $nounPlural"
-        val setup4 = "$articleRandom $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2"
+        val setup4 = "$articleRandom $setup2Adj $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2"
         val setup5 = "$articleRandom $nounSingle is what $nounPlural need in order to $transVerb2 ${getNounAmount()} $nounPlural2"
         val setup6 = "$nounSingle ${verbSingle.trim()} no ${getNounSingleton().second}, ${getNounSingleton().second} ${verbSingle.trim()} no ${getNounSingleton().second}"
         val setup7 = "${getReciprStart()} when $article $nounSingle and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}"
@@ -31,6 +35,7 @@ class WordPlay {
         val setup12 = "${getStarterWord()} $adjective $nounPlural can't ${getTransitiveVerb()} ${getNounAmount()} $nounPlural2, ${getInterimWord()} $nameableArticle $nameableNoun will"
         val setup13 = "the plan is simple: we get exactly $bs $nounPlural, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}"
         val setup14 = "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs on a scale. ${getReaction()}"
+        val setup15 = "$setup15Adj1 $nounSingle ${verbSingle.trim()} no $setup15Adj2 ${getNounSingleton().second}, $setup15Adj3 ${getNounSingleton().second} ${verbSingle.trim()} no $setup15Adj4 ${getNounSingleton().second}"
         return listOf(setup1).random()
     }
 
