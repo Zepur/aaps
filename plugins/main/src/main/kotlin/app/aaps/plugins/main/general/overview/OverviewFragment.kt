@@ -93,6 +93,7 @@ import app.aaps.core.objects.constraints.ConstraintObject
 import app.aaps.core.objects.extensions.directionToIcon
 import app.aaps.core.objects.extensions.displayText
 import app.aaps.core.objects.extensions.round
+import app.aaps.core.objects.extensions.valueToUnits
 import app.aaps.core.objects.profile.ProfileSealed
 import app.aaps.core.objects.wizard.QuickWizard
 import app.aaps.core.ui.UIRunnable
@@ -387,7 +388,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
     }
 
     fun updateFunText() {
-        val actualBG = iobCobCalculator.ads.actualBg()?.value ?: 0.0
+        val actualBG = iobCobCalculator.ads.actualBg()?.valueToUnits(GlucoseUnit.MMOL) ?: 0.0
         val wp = WordPlay()
         binding.apsReasonText.text = wp.createSentence(actualBG)
     }
