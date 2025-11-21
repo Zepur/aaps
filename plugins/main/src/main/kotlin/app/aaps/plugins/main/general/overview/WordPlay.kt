@@ -16,7 +16,7 @@ class WordPlay {
         val (nameableArticle, nameableNoun) = getNameableNounSingular()
         val nounPlural = getNoun()
         val nounPlural2 = getNoun()
-        val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb, ${getInterimWord()} $nounPlural2 $transVerb2"
+        val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb ${getNoun()}, ${getInterimWord()} $nounPlural2 $transVerb2"
         val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle $verbSingle$nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
         val setup3 = "$linkingVerb ${getDojective()} about $adjective $nounPlural"
         val setup4 = "$articleRandom $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2"
@@ -528,15 +528,15 @@ class WordPlay {
     fun getTransitiveVerb(): String {
         val wordList: List<String> = listOf(
             "shift",
-            "reduce",
+            "chase",
             "opt for",
             "pursue",
-            "reinforce",
-            "convict",
+            "observe",
+            "mock",
             "generate",
             "copy",
             "curl",
-            "attain",
+            "comfort",
             "purchase",
             "meet",
             "rebuild",
@@ -554,21 +554,21 @@ class WordPlay {
             "admire",
             "argue with",
             "borrow from",
-            "calm",
+            "salute",
             "feed",
             "activate",
-            "draft",
-            "heat",
+            "summon dead",
+            "decommission",
             "slay",
             "listen to",
             "jump around",
-            "belittle",
+            "reclassify",
             "applaud",
             "date",
             "try to kiss",
             "kidnap",
             "eat",
-            "dream about"
+            "dream about", "audit", "subpoena"
         )
         return wordList.random()
     }
@@ -578,13 +578,14 @@ class WordPlay {
             Pair("slays ", getAdjective().second + " " + getNoun()),
             Pair("dwells on ", getAdjective().second + " " + getNoun()),
             Pair("listens to ", getAdjective().second + " " + getNoun()),
-            Pair("frolics", ""),
+            Pair("summons dead ", getNoun()),
             Pair("jumps around ", getNoun()),
-            Pair("belittles ", getAdjective().second + " " + getNoun()),
+            Pair("decommissions ", getAdjective().second + " " + getNoun()),
             Pair("applauds ", getAdjective().second + " " + getNoun()),
             Pair("dates ", getNoun()),
             Pair("runs", ""),
             Pair("moves", ""),
+            Pair("reclassifies ", getNoun()),
             Pair("leaves", ""),
             Pair("shoves", ""),
             Pair("helps", ""),
