@@ -387,8 +387,9 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
     }
 
     fun updateFunText() {
+        val actualBG = iobCobCalculator.ads.actualBg()?.value ?: 0.0
         val wp = WordPlay()
-        binding.apsReasonText.text = wp.createSentence()
+        binding.apsReasonText.text = wp.createSentence(actualBG)
     }
 
     @Synchronized

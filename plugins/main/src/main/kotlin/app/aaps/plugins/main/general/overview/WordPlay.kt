@@ -2,7 +2,7 @@ package app.aaps.plugins.main.general.overview
 
 class WordPlay {
 
-        fun createSentence(): String {
+        fun createSentence(bs: Double): String {
             val transVerb = getTransitiveVerb()
             val transVerb2 = getTransitiveVerb()
             val badAdj = getBadAdj()
@@ -12,6 +12,7 @@ class WordPlay {
             val articleRandom = listOf(article, "the").random()
             val (verbSingle, nounMulti) = getVerbSingle()
             val linkingVerb = getLinkingVerb()
+            val (nameableArticle, nameableNoun) = getNameableNounSingular()
             val setup1 = "${getStarterWord()} ${getAdjective()} ${getNoun()} $transVerb, ${getInterimWord()} ${getNoun()} $transVerb2"
             val setup2 = "${getStarterWord()} $articleRandom ${getAdjective()} $nounSingle ${getAdverb()} $verbSingle$nounMulti, ${getInterimWord()} ${getNoun()} $transVerb2"
             val setup3 = "$linkingVerb ${getDojective()} about ${getAdjective()} ${getNoun()}"
@@ -22,9 +23,11 @@ class WordPlay {
             val setup8 = "${getReciprStart()} when ${getNounAmount()} ${getNoun()} and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}"
             val setup9 = "if you don't want to $linkingVerb ${getBadVerb()}, it ${getModalVerb()} help if you are ${getGoodVerb()}"
             val setup10 = "just because it's $badAdj to $linkingVerb $goodAdj does not mean it's $goodAdj to $linkingVerb $badAdj"
-            val setup11 = "$linkingVerb $badAdj, because a ${getNameableNounSingular()} named ${getFName()} is gonna $transVerb with ${getNounAmount().replace(" of", "")} of the $goodAdj ${getNoun()} from ${getPlace()}! ${getReaction()}"
-            val setup12 = ""
-            return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12).random()
+            val setup11 = "$linkingVerb $badAdj, because $nameableArticle $nameableNoun named ${getFName()} is gonna $transVerb with ${getNounAmount().replace(" of", "")} of the $goodAdj ${getNoun()} from ${getPlace()}! ${getReaction()}"
+            val setup12 = "${getStarterWord()} ${getAdjective()} ${getNoun()} can't ${getTransitiveVerb()} ${getNounAmount()} ${getNoun()}, ${getInterimWord()} $nameableArticle $nameableNoun will"
+            val setup13 = "the plan is simple: we get exactly $bs ${getNoun()}, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}"
+            val setup14 = "${getLinkingVerb()} ${getAdjective()}, $nameableArticle $nameableNoun is $bs on a scale. ${getReaction()}"
+            return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14).random()
         }
 
     fun getLinkingVerb(): String {
@@ -219,7 +222,7 @@ class WordPlay {
 
     fun getReaction(): String {
         val wordlist: List<String> = listOf(
-            "disgusting", "whoop whoop", "that's racist", "super duper gay", "be warned", "frfr no cap brap brap on stack on dog", "shit that's so real", " - michael scott", "fun times", "well job", "more at 18", "get it?!", "toodles", "tell your friends"
+            "disgusting", "whoop whoop", "that's racist", "super duper gay", "be warned", "wait what?!", "shit that's so real", " - michael scott", "fun times", "well job", "more at 18", "get it?!", "toodles", "tell your friends", "streets ahead"
         )
         return wordlist.random()
     }
@@ -437,50 +440,50 @@ class WordPlay {
         return wordList.random()
     }
 
-    fun getNameableNounSingular(): String {
-        val wordList: List<String> = listOf(
-            "pet gecko",
-            "elephant",
-            "thing",
-            "perversion",
-            "lesbian",
-            "journalist",
-            "liar",
-            "nerd",
-            "onion",
-            "bear",
-            "fish",
-            "human",
-            "girl",
-            "men",
-            "boy",
-            "developer",
-            "bird",
-            "women",
-            "freak",
-            "person",
-            "milf",
-            "alien",
-            "lady",
-            "cat",
-            "monster",
-            "tiger",
-            "fucker",
-            "reject",
-            "gym-bro",
-            "salmon",
-            "friend",
-            "enemy",
-            "turtle",
-            "caterpillar",
-            "monk",
-            "otter",
-            "shadow",
-            "freak",
-            "AI assistant",
-            "ghost",
-            "vampire",
-            "doll"
+    fun getNameableNounSingular(): Pair<String, String> {
+        val wordList: List<Pair<String, String>> = listOf(
+            Pair("a", "pet gecko"),
+            Pair("an", "elephant"),
+            Pair("a", "thing"),
+            Pair("a", "perversion"),
+            Pair("a", "lesbian"),
+            Pair("a", "journalist"),
+            Pair("a", "liar"),
+            Pair("a", "nerd"),
+            Pair("an", "onion"),
+            Pair("a", "bear"),
+            Pair("a", "fish"),
+            Pair("a", "human"),
+            Pair("a", "girl"),
+            Pair("a", "man"),
+            Pair("a", "boy"),
+            Pair("a", "developer"),
+            Pair("a", "bird"),
+            Pair("a", "woman"),
+            Pair("a", "freak"),
+            Pair("a", "person"),
+            Pair("a", "milf"),
+            Pair("an", "alien"),
+            Pair("a", "lady"),
+            Pair("a", "cat"),
+            Pair("a", "monster"),
+            Pair("a", "tiger"),
+            Pair("a", "fucker"),
+            Pair("a", "reject"),
+            Pair("a", "gym-bro"),
+            Pair("a", "salmon"),
+            Pair("a", "friend"),
+            Pair("an", "enemy"),
+            Pair("a", "turtle"),
+            Pair("a", "caterpillar"),
+            Pair("a", "monk"),
+            Pair("an", "otter"),
+            Pair("a", "shadow"),
+            Pair("a", "freak"),
+            Pair("an", "AI assistant"),
+            Pair("a", "ghost"),
+            Pair("a", "vampire"),
+            Pair("a", "doll")
         )
         return wordList.random()
     }
