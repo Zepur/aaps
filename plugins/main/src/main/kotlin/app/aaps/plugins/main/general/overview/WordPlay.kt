@@ -31,7 +31,7 @@ class WordPlay {
         val setup13 = "the plan is simple: we get exactly $bs $nounPlural, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}"
         val setup14 = "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs on a scale. ${getReaction()}"
         // return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14).random()
-        return listOf(setup2).random()
+        return listOf(setup1).random()
     }
 
     fun getLinkingVerb(): String {
