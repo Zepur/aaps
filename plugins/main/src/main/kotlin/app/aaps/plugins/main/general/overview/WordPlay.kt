@@ -7,7 +7,7 @@ class WordPlay {
         val transVerb2 = getTransitiveVerb()
         val (adjArticle, adjective) = getAdjective()
         val badAdj = getBadAdj()
-        val goodAdj = getGoodAdj()
+        val (goodAdjArticle, goodAdj) = getGoodAdj()
         val (article, nounSingle) = getNounSingleton()
         val (article2, nounSingle2) = getNounSingleton()
         val articleRandom = listOf(article, "the").random()
@@ -16,9 +16,10 @@ class WordPlay {
         val (nameableArticle, nameableNoun) = getNameableNounSingular()
         val nounPlural = getNoun()
         val nounPlural2 = getNoun()
-        val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb ${getNoun()}, ${getInterimWord()} $nounPlural2 $transVerb2 $article $nounSingle"
+        val setup2Adj = listOf("$goodAdjArticle $goodAdj", article).random()
+        val setup1 = "!!!! ${getStarterWord()} $adjective $nounPlural $transVerb ${getNoun()}, ${getInterimWord()} $nounPlural2 $transVerb2 $setup2Adj $nounSingle"
         val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle $verbSingle$nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
-        val setup3 = "$linkingVerb ${getDojective()} about $adjective $nounPlural"
+        val setup3 = "$linkingVerb ${getDojective()} about ${getNounAmount()} $adjective $nounPlural"
         val setup4 = "$articleRandom $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2"
         val setup5 = "$articleRandom $nounSingle is what $nounPlural need in order to $transVerb2 ${getNounAmount()} $nounPlural2"
         val setup6 = "$nounSingle ${verbSingle.trim()} no ${getNounSingleton().second}, ${getNounSingleton().second} ${verbSingle.trim()} no ${getNounSingleton().second}"
