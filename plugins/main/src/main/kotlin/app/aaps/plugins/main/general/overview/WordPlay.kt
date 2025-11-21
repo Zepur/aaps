@@ -15,18 +15,19 @@ class WordPlay {
         val linkingVerb = getLinkingVerb()
         val (nameableArticle, nameableNoun) = getNameableNounSingular()
         val nounPlural = getNoun()
-        val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb, ${getInterimWord()} ${getNoun()} $transVerb2"
-        val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle ${getAdverb()} $verbSingle$nounMulti, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural"
+        val nounPlural2 = getNoun()
+        val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb, ${getInterimWord()} $nounPlural2 $transVerb2"
+        val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle ${getAdverb()} $verbSingle$nounMulti, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
         val setup3 = "$linkingVerb ${getDojective()} about $adjective $nounPlural"
-        val setup4 = "$articleRandom $nounSingle can turn $nounPlural into ${getNounAmount()} ${getNoun()}"
-        val setup5 = "$articleRandom $nounSingle is what $nounPlural need in order to $transVerb2 ${getNounAmount()} ${getNoun()}"
+        val setup4 = "$articleRandom $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2"
+        val setup5 = "$articleRandom $nounSingle is what $nounPlural need in order to $transVerb2 ${getNounAmount()} $nounPlural2"
         val setup6 = "$nounSingle ${verbSingle.trim()} no ${getNounSingleton().second}, ${getNounSingleton().second} ${verbSingle.trim()} no ${getNounSingleton().second}"
         val setup7 = "${getReciprStart()} when $article $nounSingle and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}"
         val setup8 = "${getReciprStart()} when ${getNounAmount()} $nounPlural and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}"
         val setup9 = "if you don't want to $linkingVerb ${getBadVerb()}, it ${getModalVerb()} help if you are ${getGoodVerb()}"
         val setup10 = "just because it's $badAdj to $linkingVerb $goodAdj does not mean it's $goodAdj to $linkingVerb $badAdj"
-        val setup11 = "$linkingVerb $badAdj, because $nameableArticle $nameableNoun named ${getFName()} is gonna $transVerb with ${getNounAmount().replace(" of", "")} of the $goodAdj ${getNoun()} from ${getPlace()}! ${getReaction()}"
-        val setup12 = "${getStarterWord()} $adjective $nounPlural can't ${getTransitiveVerb()} ${getNounAmount()} ${getNoun()}, ${getInterimWord()} $nameableArticle $nameableNoun will"
+        val setup11 = "$linkingVerb $badAdj, because $nameableArticle $nameableNoun named ${getFName()} is gonna $transVerb with ${getNounAmount().replace(" of", "")} of the $goodAdj $nounPlural2 from ${getPlace()}! ${getReaction()}"
+        val setup12 = "${getStarterWord()} $adjective $nounPlural can't ${getTransitiveVerb()} ${getNounAmount()} $nounPlural2, ${getInterimWord()} $nameableArticle $nameableNoun will"
         val setup13 = "the plan is simple: we get exactly $bs $nounPlural, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}"
         val setup14 = "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs on a scale. ${getReaction()}"
         // return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14).random()
