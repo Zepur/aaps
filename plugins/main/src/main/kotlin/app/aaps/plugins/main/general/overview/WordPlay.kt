@@ -14,6 +14,7 @@ class WordPlay {
         val (verbSingle, nounMulti) = getVerbSingle()
         val linkingVerb = getLinkingVerb()
         val (nameableArticle, nameableNoun) = getNameableNounSingular()
+        val nounPlural = getNoun()
         val setup1 = "${getStarterWord()} $adjective ${getNoun()} $transVerb, ${getInterimWord()} ${getNoun()} $transVerb2"
         val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle ${getAdverb()} $verbSingle$nounMulti, ${getInterimWord()} ${getNoun()} $transVerb2 $nounSingle2"
         val setup3 = "$linkingVerb ${getDojective()} about $adjective ${getNoun()}"
@@ -354,7 +355,7 @@ class WordPlay {
 
     fun getInterimWord(): String {
         val wordList: List<String> = listOf(
-            "so", "but", "and", "therefore", "hence", "how", "yet", "unfortunately", "however"
+            "so", "but", "and", "therefore", "and for that reason", "yet", "meanwhile", "unfortunately", "however", "at the same time"
         )
         return wordList.random()
     }
