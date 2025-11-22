@@ -2,12 +2,7 @@ package app.aaps.plugins.main.general.overview.graphData
 
 import android.content.Context
 import android.graphics.DashPathEffect
-import android.graphics.LinearGradient
 import android.graphics.Paint
-import android.graphics.Shader
-import androidx.compose.ui.draw.paint
-import androidx.core.text.color
-import androidx.glance.wear.tiles.curved.thickness
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.graph.data.AreaGraphSeries
 import app.aaps.core.graph.data.BarGraphSeries
