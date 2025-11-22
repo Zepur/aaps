@@ -387,7 +387,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
     }
 
     fun updateFunText() {
-        val actualBG = iobCobCalculator.ads.actualBg()?.valueToUnits(GlucoseUnit.MMOL) ?: 0.0
+        val actualBG = kotlin.math.round(iobCobCalculator.ads.actualBg()?.valueToUnits(GlucoseUnit.MMOL) ?: 0.0)
         val wp = WordPlay()
         binding.apsReasonText.text = wp.createSentence(actualBG)
     }
