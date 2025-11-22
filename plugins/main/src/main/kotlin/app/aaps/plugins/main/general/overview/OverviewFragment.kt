@@ -1093,7 +1093,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
         graphData.addTargetLine()
         graphData.addNowLine(dateUtil.now())
 
-        graphData.addBasalLimitArea(overviewData.fromTime, overviewData.endTime, 0.0,4.3)
+        // graphData.addBasalLimitArea(overviewData.fromTime, overviewData.endTime, 0.0,4.3)
 
         // set manual x bounds to have nice steps
         graphData.setNumVerticalLabels()

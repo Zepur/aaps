@@ -214,7 +214,8 @@
     <color name="actionsConfirm">#FFFF00</color>
     <color name="deviations">#FF0000</color>
     <color name="cobAlert">#7484E2</color>
-    <color name="inRangeBackground">#A013A23C</color>
+    <!-- <color name="inRangeBackground">#A013A23C</color> -->
+    <color name="inRangeBackground">@color/grad_blue_dark</color>
     <color name="baseBasal">#C83F51B5</color>
     <color name="graphGrid">#67547D</color>
     <color name="warning">#ff1a1a</color>
