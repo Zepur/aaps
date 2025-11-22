@@ -322,6 +322,7 @@ class HistoryBrowseActivity : TranslatedDaggerAppCompatActivity() {
         if (pump.pumpDescription.isTempBasalCapable && menuChartSettings[0][OverviewMenus.CharType.BAS.ordinal])
             graphData.addBasals()
         graphData.addTargetLine()
+        graphData.addLimitLine(historyBrowserData.overviewData.fromTime, historyBrowserData.overviewData.endTime, 4.3)
         graphData.addNowLine(dateUtil.now())
 
         // set manual x bounds to have nice steps

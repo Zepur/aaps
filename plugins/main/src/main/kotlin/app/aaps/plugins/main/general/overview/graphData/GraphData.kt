@@ -5,6 +5,9 @@ import android.graphics.DashPathEffect
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Shader
+import androidx.compose.ui.draw.paint
+import androidx.core.text.color
+import androidx.glance.wear.tiles.curved.thickness
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.graph.data.AreaGraphSeries
 import app.aaps.core.graph.data.BarGraphSeries
@@ -109,22 +112,32 @@ import kotlin.math.max
         addSeries(overviewData.temporaryTargetSeries as LineGraphSeries<DataPoint>)
     }
 
-    fun addBasalLimitArea(fromTime: Long, toTime: Long, lowLine: Double, highLine: Double) {
-        val inRangeAreaDataPoints = arrayOf(
-            DoubleDataPoint(fromTime.toDouble(), lowLine, highLine),
-            DoubleDataPoint(toTime.toDouble(), lowLine, highLine)
-        )
-        addSeries(AreaGraphSeries(inRangeAreaDataPoints).also {
-            it.color = 0
-            it.isDrawBackground = true
-            it.setCustomPaint(Paint().also { paint ->
-                // Define the start and end colors for the gradient
-                val startColor = rh.gac(graph.context, app.aaps.core.ui.R.attr.basalLimitColor) // The solid color
-                val endColor = rh.gac(graph.context, app.aaps.core.ui.R.attr.transparentColor)
+    fun addLimitLine(fromTime: Long, toTime: Long,yValue: Double) {
 
-                paint.shader = LinearGradient(0f, 0f, 0f, 100f, startColor, endColor, Shader.TileMode.CLAMP)
-            })
-        })
+        val linePoints = arrayOf(
+            DataPoint(fromTime.toDouble(), yValue),
+            DataPoint(toTime.toDouble(), yValue)
+        )
+
+        val lineSeries = LineGraphSeries(linePoints)
+
+        lineSeries.also {
+            it.isDrawDataPoints = false
+            it.thickness = 1
+
+            val lineColor = rh.gac(graph.context, app.aaps.core.ui.R.attr.basalLimitColor)
+            it.color = lineColor
+
+            val paint = Paint().apply {
+                style = Paint.Style.STROKE
+                strokeWidth = 1f
+                pathEffect = DashPathEffect(floatArrayOf(15f, 10f), 0f)
+                color = lineColor
+            }
+            it.setCustomPaint(paint)
+        }
+
+        addSeries(lineSeries)
     }
 
     fun addTreatments(context: Context?) {

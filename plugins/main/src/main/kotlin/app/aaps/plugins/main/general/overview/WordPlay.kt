@@ -16,12 +16,13 @@ class WordPlay {
         val (nameableArticle, nameableNoun) = getNameableNounSingular()
         val nounPlural = getNoun()
         val nounPlural2 = getNoun()
+        val (physicalArticle, physicalNoun) = getPhysicalNounSingle()
         val setup2Adj = listOf("$goodAdjArticle $goodAdj", article).random()
-        val setup15Adj1 = listOf("$goodAdjArticle $goodAdj", article).random()
+        val setup15Adj1 = listOf("$goodAdjArticle $goodAdj", physicalArticle).random()
         val setup15Adj3 = listOf("$goodAdjArticle $goodAdj", article2).random()
         val scale = listOf(6..20).random().toString()
         val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb ${getNoun()}, ${getInterimWord()} $nounPlural2 $transVerb2 $setup2Adj $nounSingle"
-        val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle $verbSingle$nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
+        val setup2 = "${getStarterWord()} $adjArticle $adjective $physicalNoun $verbSingle$nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
         val setup3 = "$linkingVerb ${getDojective()} about ${getNounAmount()} $adjective $nounPlural"
         val setup4 = "$setup2Adj $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2"
         val setup5 = "$articleRandom $nounSingle is what $nounPlural need in order to $transVerb2 ${getNounAmount()} $nounPlural2"
@@ -34,8 +35,20 @@ class WordPlay {
         val setup12 = "${getStarterWord()} $adjective $nounPlural can't ${getTransitiveVerb()} ${getNounAmount()} $nounPlural2, ${getInterimWord()} $nameableArticle $nameableNoun will"
         val setup13 = "the plan is simple: we get exactly $bs $nounPlural, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}"
         val setup14 = "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs on a scale to $scale. ${getReaction()}"
-        val setup15 = "$setup15Adj1 $nounSingle ${verbSingle.trim()} no ${getNounSingleton().second}, $setup15Adj3 $nounSingle2 ${verbSingle.trim()} no ${getNounSingleton().second}"
-        return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14, setup15).random()
+        val setup15 = "$setup15Adj1 $physicalNoun ${verbSingle.trim()} no ${getNounSingleton().second}, $setup15Adj3 $nounSingle2 ${verbSingle.trim()} no ${getNounSingleton().second}"
+        val setup16 = "behind every $adjective $nounSingle there is $article2 $nounSingle2 standing behind them"
+        val setup17 = getPreMadeStrings(bs)
+        return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14, setup15, setup16, setup17).random()
+    }
+
+    fun getPreMadeStrings(bs: Double): String {
+        val wordList: List<String> = listOf(
+            "you know you suck, right? ${getReaction()}",
+            "Please, Mr. Dr. psychiatrist, sir, please don't send my best friend to crazy people jail",
+            "Just cause you put syrup on somethin’ don’t make it pancakes",
+            "y0, don't be exactly half of an $bs pound Black Forest ${getPhysicalNounSingle().second}."
+        )
+        return wordList.random()
     }
 
     fun getLinkingVerb(): String {
@@ -258,6 +271,52 @@ class WordPlay {
             "it is spoken", "get fucking blasted", "get recked, nerd"
         )
         return wordlist.random()
+    }
+
+    fun getPhysicalNounSingle(): Pair<String, String> {
+        val worldList: List<Pair<String, String>> = listOf(
+            Pair("a", "mannequin"),
+            Pair("a", "snowblower"),
+            Pair("an", "anchor"),
+            Pair("a", "wheelbarrow"),
+            Pair("a", "traffic cone"),
+            Pair("a", "typewriter"),
+            Pair("a", "coat rack"),
+            Pair("a", "driftwood log"),
+            Pair("a", "birdcage"),
+            Pair("a", "fire extinguisher"),
+            Pair("a", "garden gnome"),
+            Pair("an", "accordion"),
+            Pair("a", "lava lamp"),
+            Pair("a", "step ladder"),
+            Pair("a", "crowbar"),
+            Pair("a", "marble bust"),
+            Pair("a", "suitcase"),
+            Pair("a", "disco ball"),
+            Pair("a", "stained-glass window panel"),
+            Pair("a", "terrarium"),
+            Pair("a", "wooden crate"),
+            Pair("a", "helmet"),
+            Pair("a", "pogo stick"),
+            Pair("a", "porcelain mask"),
+            Pair("a", "barrel"),
+            Pair("a", "samovar"),
+            Pair("a", "hookah"),
+            Pair("a", "paper shredder"),
+            Pair("a", "rubber chicken"),
+            Pair("a", "megaphone"),
+            Pair("a", "taxidermied fox"),
+            Pair("a", "porcelain doll"),
+            Pair("a", "jar of preserved eyeballs"),
+            Pair("a", "music box"),
+            Pair("a", "marionette"),
+            Pair("a", "wheel of brie"),
+            Pair("a", "jar of pickled beets"),
+            Pair("a", "bag of dried anchovies"),
+            Pair("a", "roasted chestnuts"),
+            Pair("a", "loaf of sourdough")
+        )
+        return worldList.random()
     }
 
     fun getNounSingleton(): Pair<String, String> {

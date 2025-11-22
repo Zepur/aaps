@@ -1091,6 +1091,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
         if ((pump.pumpDescription.isTempBasalCapable || config.AAPSCLIENT) && menuChartSettings[0][OverviewMenus.CharType.BAS.ordinal])
             graphData.addBasals()
         graphData.addTargetLine()
+        graphData.addLimitLine(overviewData.fromTime, overviewData.endTime, 4.3)
         graphData.addNowLine(dateUtil.now())
 
         // graphData.addBasalLimitArea(overviewData.fromTime, overviewData.endTime, 0.0,4.3)
