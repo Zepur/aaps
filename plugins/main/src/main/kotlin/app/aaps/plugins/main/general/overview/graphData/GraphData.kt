@@ -118,14 +118,14 @@ import kotlin.math.max
 
         lineSeries.also {
             it.isDrawDataPoints = false
-            it.thickness = 1
+            it.thickness = 2
 
             val lineColor = rh.gac(graph.context, app.aaps.core.ui.R.attr.basalLimitColor)
             it.color = lineColor
 
             val paint = Paint().apply {
                 style = Paint.Style.STROKE
-                strokeWidth = 1f
+                strokeWidth = 2f
                 pathEffect = DashPathEffect(floatArrayOf(15f, 10f), 0f)
                 color = lineColor
             }
