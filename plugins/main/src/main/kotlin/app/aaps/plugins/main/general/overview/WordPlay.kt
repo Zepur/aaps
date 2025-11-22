@@ -18,10 +18,9 @@ class WordPlay {
         val nounPlural2 = getNoun()
         val setup2Adj = listOf("$goodAdjArticle $goodAdj", article).random()
         val setup15Adj1 = listOf("$goodAdjArticle $goodAdj", article).random()
-        val setup15Adj2 = listOf("$goodAdjArticle $goodAdj", article).random()
-        val setup15Adj3 = listOf("$goodAdjArticle $goodAdj", article).random()
-        val setup15Adj4 = listOf("$goodAdjArticle $goodAdj", article).random()
-        val setup1 = "!!!! ${getStarterWord()} $adjective $nounPlural $transVerb ${getNoun()}, ${getInterimWord()} $nounPlural2 $transVerb2 $setup2Adj $nounSingle"
+        val setup15Adj3 = listOf("$goodAdjArticle $goodAdj", article2).random()
+        val scale = listOf(6..20).random().toString()
+        val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb ${getNoun()}, ${getInterimWord()} $nounPlural2 $transVerb2 $setup2Adj $nounSingle"
         val setup2 = "${getStarterWord()} $adjArticle $adjective $nounSingle $verbSingle$nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
         val setup3 = "$linkingVerb ${getDojective()} about ${getNounAmount()} $adjective $nounPlural"
         val setup4 = "$articleRandom $setup2Adj $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2"
@@ -34,8 +33,8 @@ class WordPlay {
         val setup11 = "$linkingVerb $badAdj, because $nameableArticle $nameableNoun named ${getFName()} is gonna $transVerb with ${getNounAmount().replace(" of", "")} of the $goodAdj $nounPlural2 from ${getPlace()}! ${getReaction()}"
         val setup12 = "${getStarterWord()} $adjective $nounPlural can't ${getTransitiveVerb()} ${getNounAmount()} $nounPlural2, ${getInterimWord()} $nameableArticle $nameableNoun will"
         val setup13 = "the plan is simple: we get exactly $bs $nounPlural, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}"
-        val setup14 = "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs on a scale. ${getReaction()}"
-        val setup15 = "$setup15Adj1 $nounSingle ${verbSingle.trim()} no $setup15Adj2 ${getNounSingleton().second}, $setup15Adj3 ${getNounSingleton().second} ${verbSingle.trim()} no $setup15Adj4 ${getNounSingleton().second}"
+        val setup14 = "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs on a scale to $scale. ${getReaction()}"
+        val setup15 = "$setup15Adj1 $nounSingle ${verbSingle.trim()} no ${getNounSingleton().second}, $setup15Adj3 $nounSingle2 ${verbSingle.trim()} no ${getNounSingleton().second}"
         return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14, setup15).random()
     }
 
@@ -256,7 +255,7 @@ class WordPlay {
             "toodles",
             "tell your friends",
             "streets ahead",
-            "it is spoken"
+            "it is spoken", "get fucking blasted", "get recked, nerd"
         )
         return wordlist.random()
     }
