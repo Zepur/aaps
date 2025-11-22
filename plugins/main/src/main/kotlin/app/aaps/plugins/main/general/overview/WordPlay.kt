@@ -203,7 +203,7 @@ class WordPlay {
 
     fun getReciprStart(): String {
         val wordList: List<String> = listOf(
-            "everything turns ${getAdjective()}", "everything sucks", "nothing works", "no one cares about being ${getAdjective()}", "no one is safe", "i hate it", "i love it", "${getNoun()} cry", "only birds notice"
+            "everything turns ${getAdjective().second}", "everything sucks", "nothing works", "no one cares about being ${getAdjective().second}", "no one is safe", "i hate it", "i love it", "${getNoun()} cry", "only birds notice"
         )
         return wordList.random()
     }
