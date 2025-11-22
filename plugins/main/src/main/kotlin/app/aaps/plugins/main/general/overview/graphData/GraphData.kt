@@ -2,7 +2,9 @@ package app.aaps.plugins.main.general.overview.graphData
 
 import android.content.Context
 import android.graphics.DashPathEffect
+import android.graphics.LinearGradient
 import android.graphics.Paint
+import android.graphics.Shader
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.graph.data.AreaGraphSeries
 import app.aaps.core.graph.data.BarGraphSeries
@@ -107,24 +109,22 @@ import kotlin.math.max
         addSeries(overviewData.temporaryTargetSeries as LineGraphSeries<DataPoint>)
     }
 
-    fun addBasalLimitLine(yValue: Double) {
-        val minX = graph.viewport.getMinX(true)
-        val maxX = graph.viewport.getMaxX(true)
-
-        val linePoints = arrayOf(
-            DataPoint(minX, yValue),
-            DataPoint(maxX, yValue)
+    fun addBasalLimitArea(fromTime: Long, toTime: Long, lowLine: Double, highLine: Double) {
+        val inRangeAreaDataPoints = arrayOf(
+            DoubleDataPoint(fromTime.toDouble(), lowLine, highLine),
+            DoubleDataPoint(toTime.toDouble(), lowLine, highLine)
         )
+        addSeries(AreaGraphSeries(inRangeAreaDataPoints).also {
+            it.color = 0
+            it.isDrawBackground = true
+            it.setCustomPaint(Paint().also { paint ->
+                // Define the start and end colors for the gradient
+                val startColor = rh.gac(graph.context, app.aaps.core.ui.R.attr.basalLimitColor) // The solid color
+                val endColor = rh.gac(graph.context, app.aaps.core.ui.R.attr.transparentColor)
 
-        val lineSeries = LineGraphSeries(linePoints)
-
-        lineSeries.also {
-            it.isDrawDataPoints = false
-            it.color = rh.gac(graph.context, app.aaps.core.ui.R.attr.basalLimitColor)
-            it.thickness = 1
-        }
-
-        addSeries(lineSeries)
+                paint.shader = LinearGradient(0f, 0f, 0f, 100f, startColor, endColor, Shader.TileMode.CLAMP)
+            })
+        })
     }
 
     fun addTreatments(context: Context?) {
