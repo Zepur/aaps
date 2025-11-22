@@ -243,6 +243,7 @@
         <item name="activityColor">@color/activity</item>
         <item name="baseBasalColor">@color/baseBasal</item>
         <item name="dotLineColor">@color/white</item>
+        <item name="basalLimitColor">@color/basalLimitColor</item>
         <!---Popupmenu TextColor -->
         <item name="menuTextColor">@color/black</item>
         <item name="menuTextColorInverse">@color/black</item>
@@ -436,7 +437,7 @@
         <item name="android:paddingTop">0dp</item>
         <item name="android:paddingStart">0dp</item>
         <item name="android:paddingEnd">0dp</item>
-        <item name="android:textSize">11dp</item>
+        <item name="android:textSize">11sp</item>
     </style>
 
     <style name="ButtonMediumFontStyle" parent="GrayButton">

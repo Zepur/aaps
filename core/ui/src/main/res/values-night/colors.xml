@@ -7,6 +7,7 @@
     <color name="palette2">#57B8FF</color>
     <color name="palette1">#2176AE</color>
 
+    <color name="basalLimitColor">@color/brightYellow</color>
     <color name="accent">#F34874</color>
     <color name="progressbarColor">@color/accent</color>
 
@@ -28,7 +29,7 @@
     <color name="black">@color/gradient_dark</color>
     <color name="white">#FFFFFFFF</color>
     <color name="coldBlueWhite">#E3F0FF</color>
-<!--    <color name="yellow">#F9F871</color>-->
+    <!--    <color name="yellow">#F9F871</color>-->
     <color name="yellow">#e3f0ff</color>
     <color name="brightYellow">#FFFF00</color>
     <color name="dropDownBlurple">#3C385B</color>
@@ -137,9 +138,9 @@
     <color name="bgLowWidget">@color/low</color>
     <color name="highColorWidget">@color/high</color>
     <color name="bgInRangeWidget">@color/gradient_dark</color>
-<!--    <color name="inRange">#00FF4C</color>-->
-<!--    <color name="low">#FF007E</color>-->
-<!--    <color name="high">#FFE619</color>-->
+    <!--    <color name="inRange">#00FF4C</color>-->
+    <!--    <color name="low">#FF007E</color>-->
+    <!--    <color name="high">#FFE619</color>-->
     <color name="iob">#1e88e5</color>
     <color name="extendedBolus">#67DFE8</color>
     <color name="iobPredAS">#1ea3e5</color>
@@ -213,7 +214,7 @@
     <color name="actionsConfirm">#FFFF00</color>
     <color name="deviations">#FF0000</color>
     <color name="cobAlert">#7484E2</color>
-    <color name="inRangeBackground">#3C00FF00</color>
+    <color name="inRangeBackground">#A013A23C</color>
     <color name="baseBasal">#C83F51B5</color>
     <color name="graphGrid">#67547D</color>
     <color name="warning">#ff1a1a</color>
@@ -345,6 +346,7 @@
     <color name="metadataOk">#77dd77</color>
     <color name="metadataTextWarning">#FF8C00</color>
     <color name="metadataTextError">#FF5555</color>
+    <color name="mtrl_scrim_color_b">#52000000</color>
 
     <!--    Toasts-->
     <color name="toastBorder">#666666</color>
