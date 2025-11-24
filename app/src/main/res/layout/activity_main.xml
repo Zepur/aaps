@@ -26,7 +26,8 @@
             android:text="@string/loading"
             android:textAlignment="center"
             android:textAppearance="@style/TextAppearance.AppCompat.Display1"
-            android:textColor="@color/brightYellow" />
+            android:fontFamily="@font/khand_variable"
+            android:textColor="@color/coldBlueWhite" />
 
         <ImageView
             android:layout_width="match_parent"

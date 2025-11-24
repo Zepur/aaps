@@ -41,15 +41,14 @@ class WordPlay {
         val setup16 = "behind every $adjective $nounSingle there is $article2 $nounSingle2 standing behind them"
         val setup17 = getPreMadeStrings(bs)
         val setup18 = "$nounSingle is the only thing more $adjective than $nounPlural"
-        val setup19 = "don't be a $bs to my $badAdj $nounSingle. or you WILL end up $badArticle $badAdj2 $nounSingle2"
-        return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14, setup15, setup16, setup17, setup18, setup19).random()
+        val setup19 = "don't be a $bs inch ${getNounSingleton().second} to my $badAdj $nounSingle. or you WILL end up $badArticle $badAdj2 $nounSingle2"
+        val setup20 = "$bs? really? $bs?!?! ${getReaction()}"
+        return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14, setup15, setup16, setup17, setup18, setup19, setup20).random()
     }
 
     fun getPreMadeStrings(bs: Double): String {
         val wordList: List<String> = listOf(
             "you know you suck, right? ${getReaction()}",
-            "Please, Mr. Dr. psychiatrist, sir, please don't send my best friend to crazy people jail",
-            "Just cause you put syrup on somethin’ don’t make it pancakes",
             "y0, don't be exactly half of a $bs pound Black Forest ${getPhysicalNounSingle().second}."
         )
         return wordList.random()
@@ -272,7 +271,7 @@ class WordPlay {
             "toodles",
             "tell your friends",
             "streets ahead",
-            "it is spoken", "get fucking blasted", "get recked, nerd"
+            "it is spoken", "get fucking blasted", "get recked, nerd", "pathetic"
         )
         return wordlist.random()
     }
