@@ -1,6 +1,7 @@
 package app.aaps.plugins.main.general.overview.ui
 
 import android.annotation.SuppressLint
+import android.content.res.ColorStateList
 import android.graphics.drawable.Drawable
 import android.widget.ImageView
 import android.widget.TextView
@@ -118,7 +119,8 @@ class StatusLightHandler @Inject constructor(
         if (level > 0) view?.text = " " + decimalFormatter.to0Decimal(level, units)
         else view?.text = ""
         warnColors.setColorInverse(view, level, resWarn, resUrgent)
-        icon?.setColorFilter(rh.gac(icon.context, app.aaps.core.ui.R.attr.reservoirLowColor))
+        val lowColor = rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirLowColor)
+        icon?.imageTintList = ColorStateList.valueOf(lowColor)
     }
 
     // Omnipod only reports reservoir level when it's 50 units or less, so we display "50+U" for any value > 50
@@ -130,7 +132,8 @@ class StatusLightHandler @Inject constructor(
             @Suppress("SetTextI18n")
             view?.text = "${decimalFormatter.to0Decimal(maxReading)}+$units"
             view?.setTextColor(rh.gac(view.context, app.aaps.core.ui.R.attr.defaultTextColor))
-            icon?.setColorFilter(rh.gac(icon.context, app.aaps.core.ui.R.attr.reservoirNormalColor))
+            val normalColor = rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirNormalColor)
+            icon?.imageTintList = ColorStateList.valueOf(normalColor)
         } else {
             handleLevel(view, criticalSetting, warnSetting, level, units, icon)
         }
