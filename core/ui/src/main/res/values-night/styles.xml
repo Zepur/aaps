@@ -273,6 +273,11 @@
         <item name="customBtnStyle">@style/GrayButton</item>
     </style>
 
+    <style name="TextAppearance.AppCompat.Medium" parent="Base.TextAppearance.AppCompat.Medium" >
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/coldBlueWhite</item>
+    </style>
+
     <style name="Widget.App.TextInputLayout.Compact" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
         <!-- This is the most important part. It sets the overall height -->
         <item name="android:minHeight">40dp</item>

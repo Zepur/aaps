@@ -270,6 +270,11 @@
         <item name="customBtnStyle">@style/GrayButton</item>
     </style>
 
+    <style name="TextAppearance.AppCompat.Medium" parent="Base.TextAppearance.AppCompat.Medium" >
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/coldBlueWhite</item>
+    </style>
+
     <style name="CommonSpinnerItemStyle" parent="Widget.AppCompat.TextView.SpinnerItem">
         <item name="android:textColor">@android:color/black</item>
         <item name="android:textSize">15sp</item>
