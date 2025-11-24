@@ -117,9 +117,9 @@ class DetermineBasalSMB @Inject constructor(
         val maxSafeBasal = getMaxSafeBasal(profile)
         var rate = _rate
 
-        // experimental. 77.5 == 4.3
+        // experimental. 78 == 4.33
         val convertedBG = convert_bg(currentBG)
-        if (currentBG < 77.5 && rate != 0.0) {
+        if (currentBG < 78 && rate != 0.0) {
             val reasonString = "BG too low for correction, ignoring $rate at bg $convertedBG"
             reason(rT,reasonString)
             return rT

@@ -307,7 +307,7 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        app:layout_constraintEnd_toStartOf="@+id/basal_layout"
+        app:layout_constraintEnd_toStartOf="@+id/insulin_remaining_in_pod"
         app:layout_constraintStart_toEndOf="@+id/iob_layout"
         app:layout_constraintTop_toTopOf="@+id/iob_layout"
         tools:ignore="UseCompoundDrawables"
@@ -336,13 +336,47 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/insulin_remaining_in_pod"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toStartOf="@+id/basal_layout"
+        app:layout_constraintStart_toEndOf="@+id/cob_layout"
+        app:layout_constraintTop_toTopOf="@+id/cob_layout"
+        tools:ignore="UseCompoundDrawables"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/insulin_remaining_in_pod_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/ic_patch_pump_outline"
+            app:tint="@color/gradient_light"
+            android:contentDescription="@string/cob" />
+
+        <TextView
+            android:id="@+id/insulin_remaining_in_pod_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:paddingTop="3dp"
+            android:paddingBottom="3dp"
+            tools:text="n/a"
+            android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+            android:textStyle="bold"
+            tools:ignore="HardcodedText" />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/basal_layout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
         app:layout_constraintEnd_toStartOf="@+id/extended_layout"
-        app:layout_constraintStart_toEndOf="@+id/cob_layout"
+        app:layout_constraintStart_toEndOf="@+id/insulin_remaining_in_pod"
         app:layout_constraintTop_toTopOf="@+id/iob_layout"
         tools:ignore="UseCompoundDrawables">
 

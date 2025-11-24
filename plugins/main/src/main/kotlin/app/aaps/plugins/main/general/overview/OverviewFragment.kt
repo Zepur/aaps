@@ -969,11 +969,12 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             binding.statusLightsLayout.cannulaAge,
             null,
             binding.statusLightsLayout.insulinAge,
-            binding.statusLightsLayout.reservoirLevel,
+            binding.infoLayout.insulinRemainingInPodText,
             binding.statusLightsLayout.sensorAge,
             null,
             binding.statusLightsLayout.pbAge,
-            binding.statusLightsLayout.pbLevel
+            binding.statusLightsLayout.pbLevel,
+            binding.infoLayout.insulinRemainingInPodIcon
         )
     }
 

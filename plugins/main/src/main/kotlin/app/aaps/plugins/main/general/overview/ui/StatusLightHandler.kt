@@ -1,6 +1,8 @@
 package app.aaps.plugins.main.general.overview.ui
 
 import android.annotation.SuppressLint
+import android.graphics.drawable.Drawable
+import android.widget.ImageView
 import android.widget.TextView
 import app.aaps.core.data.model.TE
 import app.aaps.core.data.pump.defs.PumpType
@@ -49,7 +51,8 @@ class StatusLightHandler @Inject constructor(
         sensorAge: TextView?,
         sensorBatteryLevel: TextView?,
         batteryAge: TextView?,
-        batteryLevel: TextView?
+        batteryLevel: TextView?,
+        reservoirIcon: ImageView?
     ) {
         val pump = activePlugin.activePump
         val bgSource = activePlugin.activeBgSource
@@ -67,7 +70,8 @@ class StatusLightHandler @Inject constructor(
                 IntKey.OverviewResCritical, IntKey.OverviewResWarning,
                 pump.reservoirLevel,
                 insulinUnit,
-                pump.pumpDescription.maxResorvoirReading.toDouble()
+                pump.pumpDescription.maxResorvoirReading.toDouble(),
+                reservoirIcon
             )
         } else {
             if (cannulaUsage != null) scope.launch { handleUsage(cannulaUsage, insulinUnit) }
@@ -108,25 +112,27 @@ class StatusLightHandler @Inject constructor(
     }
 
     @SuppressLint("SetTextI18n")
-    private fun handleLevel(view: TextView?, criticalSetting: IntKey, warnSetting: IntKey, level: Double, units: String) {
+    private fun handleLevel(view: TextView?, criticalSetting: IntKey, warnSetting: IntKey, level: Double, units: String, icon: ImageView? = null) {
         val resUrgent = preferences.get(criticalSetting)
         val resWarn = preferences.get(warnSetting)
         if (level > 0) view?.text = " " + decimalFormatter.to0Decimal(level, units)
         else view?.text = ""
         warnColors.setColorInverse(view, level, resWarn, resUrgent)
+        icon?.setColorFilter(rh.gac(icon.context, app.aaps.core.ui.R.attr.reservoirLowColor))
     }
 
     // Omnipod only reports reservoir level when it's 50 units or less, so we display "50+U" for any value > 50
     @Suppress("SameParameterValue")
     private fun handlePatchReservoirLevel(
-        view: TextView?, criticalSetting: IntKey, warnSetting: IntKey, level: Double, units: String, maxReading: Double
+        view: TextView?, criticalSetting: IntKey, warnSetting: IntKey, level: Double, units: String, maxReading: Double, icon: ImageView?
     ) {
         if (level >= maxReading) {
             @Suppress("SetTextI18n")
             view?.text = "${decimalFormatter.to0Decimal(maxReading)}+$units"
             view?.setTextColor(rh.gac(view.context, app.aaps.core.ui.R.attr.defaultTextColor))
+            icon?.setColorFilter(rh.gac(icon.context, app.aaps.core.ui.R.attr.reservoirNormalColor))
         } else {
-            handleLevel(view, criticalSetting, warnSetting, level, units)
+            handleLevel(view, criticalSetting, warnSetting, level, units, icon)
         }
     }
 

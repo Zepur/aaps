@@ -16,6 +16,9 @@
     <attr name="exerciseColor" format="reference|color" />
     <!-- BG low -->
     <attr name="lowColor" format="reference|color" />
+    <!-- Reservoir -->
+    <attr name="reservoirNormalColor" format="reference|color" />
+    <attr name="reservoirLowColor" format="reference|color" />
     <!-- Temp Target -->
     <attr name="tempTargetConfirmation" format="reference|color" />
     <attr name="tempTargetBgInRange" format="reference|color" />

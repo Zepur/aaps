@@ -51,6 +51,9 @@
         <item name="statsColor">@color/stats</item>
         <!-- BG low -->
         <item name="lowColor">@color/low</item>
+        <!-- Reservoir -->
+        <item name="reservoirNormalColor">@color/coldBlueWhite</item>
+        <item name="reservoirLowColor">@color/brightRed</item>
         <!-- Treatments -->
         <item name="setExtendedButtonColor">@color/colorSetExtendedButton</item>
         <item name="activeColor">@color/colorActive</item>

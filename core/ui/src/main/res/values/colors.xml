@@ -33,6 +33,7 @@
     <!--    <color name="yellow">#F9F871</color>-->
     <color name="yellow">#e3f0ff</color>
     <color name="brightYellow">#FFFF00</color>
+    <color name="brightRed">#FF5E99</color>
     <color name="dropDownBlurple">#3C385B</color>
     <color name="plusMinusButtonColor">@color/coldBlueWhite</color>
     <color name="tabIndicatorColor">@color/coldBlueWhite</color>
