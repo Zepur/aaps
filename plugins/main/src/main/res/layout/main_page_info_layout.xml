@@ -70,7 +70,7 @@
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
                     tools:text="n/a"
-                    android:textAppearance="@+style/TextAppearance.AppCompat.Medium"
+                    android:textAppearance="@style/TextMedium"
                     android:textStyle="bold"
                     android:textColor="@color/coldBlueWhite"
                     tools:ignore="HardcodedText" />
@@ -102,7 +102,7 @@
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
                     tools:text="n/a"
-                    android:textAppearance="@+style/TextAppearance.AppCompat.Medium"
+                    android:textAppearance="@style/TextMedium"
                     android:textStyle="bold"
                     android:textColor="@color/coldBlueWhite"
                     tools:ignore="HardcodedText" />
@@ -161,7 +161,7 @@
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
                     android:text="Open Loop"
-                    android:textAppearance="@+style/TextAppearance.AppCompat.Medium"
+                    android:textAppearance="@style/TextMedium"
                     android:textStyle="bold"
                     android:visibility="gone"
                     tools:ignore="HardcodedText" />
@@ -193,7 +193,7 @@
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
                     tools:text="n/a"
-                    android:textAppearance="@+style/TextAppearance.AppCompat.Medium"
+                    android:textAppearance="@style/TextMedium"
                     android:textStyle="bold"
                     tools:ignore="HardcodedText" />
             </LinearLayout>
@@ -223,7 +223,7 @@
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
                     tools:text="n/a"
-                    android:textAppearance="@+style/TextAppearance.AppCompat.Medium"
+                    android:textAppearance="@style/TextMedium"
                     android:textStyle="bold"
                     android:textColor="@color/coldBlueWhite"
                     tools:ignore="HardcodedText" />

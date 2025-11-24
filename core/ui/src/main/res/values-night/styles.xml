@@ -273,7 +273,7 @@
         <item name="customBtnStyle">@style/GrayButton</item>
     </style>
 
-    <style name="TextAppearance.AppCompat.Medium" parent="Base.TextAppearance.AppCompat.Medium" >
+    <style name="TextMedium" parent="Base.TextAppearance.AppCompat.Medium" >
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">@color/coldBlueWhite</item>
     </style>
