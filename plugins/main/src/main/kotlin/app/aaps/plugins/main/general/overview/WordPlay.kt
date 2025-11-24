@@ -1,12 +1,14 @@
 package app.aaps.plugins.main.general.overview
 
+import kotlin.random.Random
 class WordPlay {
 
     fun createSentence(bs: Double): String {
         val transVerb = getTransitiveVerb()
         val transVerb2 = getTransitiveVerb()
         val (adjArticle, adjective) = getAdjective()
-        val badAdj = getBadAdj()
+        val (badArticle, badAdj) = getBadAdj()
+        val badAdj2 = getBadAdj().second
         val (goodAdjArticle, goodAdj) = getGoodAdj()
         val (article, nounSingle) = getNounSingleton()
         val (article2, nounSingle2) = getNounSingleton()
@@ -20,7 +22,7 @@ class WordPlay {
         val setup2Adj = listOf("$goodAdjArticle $goodAdj", article).random()
         val setup15Adj1 = listOf("$goodAdjArticle $goodAdj", physicalArticle).random()
         val setup15Adj3 = listOf("$goodAdjArticle $goodAdj", article2).random()
-        val scale = listOf(6..20).random().toString()
+        val scale = Random.nextInt(6, 20).toString()
         val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb ${getNoun()}, ${getInterimWord()} $nounPlural2 $transVerb2 $setup2Adj $nounSingle"
         val setup2 = "${getStarterWord()} $adjArticle $adjective $physicalNoun $verbSingle $nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
         val setup3 = "$linkingVerb ${getDojective()} about ${getNounAmount()} $adjective $nounPlural"
@@ -31,7 +33,7 @@ class WordPlay {
         val setup8 = "${getReciprStart()} when ${getNounAmount()} $nounPlural and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}"
         val setup9 = "if you don't want to $linkingVerb ${getBadVerb()}, it ${getModalVerb()} help if you are ${getGoodVerb().second}"
         val setup10 = "just because it's $badAdj to $linkingVerb $goodAdj does not mean it's $goodAdj to $linkingVerb $badAdj"
-        val setup11 = "$linkingVerb $badAdj, because $nameableArticle $nameableNoun named ${getFName()} is gonna $transVerb with ${getNounAmount().replace(" of", "")} of the $goodAdj $nounPlural2 from ${getPlace()}! ${getReaction()}"
+        val setup11 = "$linkingVerb like $badArticle $badAdj $nounSingle, because $nameableArticle $nameableNoun named ${getFName()} is gonna $transVerb with ${getNounAmount().replace(" of", "")} of the $goodAdj $nounPlural2 from ${getPlace()}! ${getReaction()}"
         val setup12 = "${getStarterWord()} $adjective $nounPlural can't ${getTransitiveVerb()} ${getNounAmount()} $nounPlural2, ${getInterimWord()} $nameableArticle $nameableNoun will"
         val setup13 = "the plan is simple: we get exactly $bs $nounPlural, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}"
         val setup14 = "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs on a scale to $scale. ${getReaction()}"
@@ -39,7 +41,8 @@ class WordPlay {
         val setup16 = "behind every $adjective $nounSingle there is $article2 $nounSingle2 standing behind them"
         val setup17 = getPreMadeStrings(bs)
         val setup18 = "$nounSingle is the only thing more $adjective than $nounPlural"
-        return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14, setup15, setup16, setup17, setup18).random()
+        val setup19 = "don't be a $bs to my $badAdj $nounSingle. or you WILL end up $badArticle $badAdj2 $nounSingle2"
+        return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14, setup15, setup16, setup17, setup18, setup19).random()
     }
 
     fun getPreMadeStrings(bs: Double): String {
@@ -47,7 +50,7 @@ class WordPlay {
             "you know you suck, right? ${getReaction()}",
             "Please, Mr. Dr. psychiatrist, sir, please don't send my best friend to crazy people jail",
             "Just cause you put syrup on somethin’ don’t make it pancakes",
-            "y0, don't be exactly half of an $bs pound Black Forest ${getPhysicalNounSingle().second}."
+            "y0, don't be exactly half of a $bs pound Black Forest ${getPhysicalNounSingle().second}."
         )
         return wordList.random()
     }
@@ -59,35 +62,35 @@ class WordPlay {
         return wordList.random()
     }
 
-    fun getBadAdj(): String {
-        val wordList: List<String> = listOf(
-            "unfriendly",
-            "distant",
-            "weak",
-            "pathetic",
-            "cringe",
-            "disgusting",
-            "rude",
-            "awful",
-            "complicated",
-            "stupid",
-            "dumb",
-            "nasty",
-            "bad",
-            "dreadful",
-            "pointless",
-            "awkward",
-            "deceitful",
-            "hypocritical",
-            "irritating",
-            "reckless",
-            "pessimistic",
-            "unreliable",
-            "vain",
-            "spiteful",
-            "mean",
-            "selfish",
-            "rash"
+    fun getBadAdj(): Pair<String, String> {
+        val wordList: List<Pair<String, String>> = listOf(
+           Pair("a", "unfriendly"),
+           Pair("a", "distant"),
+           Pair("a", "weak"),
+           Pair("a", "pathetic"),
+           Pair("a", "cringe"),
+           Pair("a", "disgusting"),
+           Pair("a", "rude"),
+           Pair("a", "awful"),
+           Pair("a", "complicated"),
+           Pair("a", "stupid"),
+           Pair("a", "dumb"),
+           Pair("a", "nasty"),
+           Pair("a", "bad"),
+           Pair("a", "dreadful"),
+           Pair("a", "pointless"),
+           Pair("a", "awkward"),
+           Pair("a", "deceitful"),
+           Pair("a", "hypocritical"),
+           Pair("a", "irritating"),
+           Pair("a", "reckless"),
+           Pair("a", "pessimistic"),
+           Pair("a", "unreliable"),
+           Pair("a", "vain"),
+           Pair("a", "spiteful"),
+           Pair("a", "mean"),
+           Pair("a", "selfish"),
+           Pair("a", "rash")
         )
         return wordList.random()
     }
