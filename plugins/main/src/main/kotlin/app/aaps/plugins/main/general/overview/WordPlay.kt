@@ -22,11 +22,11 @@ class WordPlay {
         val setup15Adj3 = listOf("$goodAdjArticle $goodAdj", article2).random()
         val scale = listOf(6..20).random().toString()
         val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb ${getNoun()}, ${getInterimWord()} $nounPlural2 $transVerb2 $setup2Adj $nounSingle"
-        val setup2 = "${getStarterWord()} $adjArticle $adjective $physicalNoun $verbSingle$nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
+        val setup2 = "${getStarterWord()} $adjArticle $adjective $physicalNoun $verbSingle $nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
         val setup3 = "$linkingVerb ${getDojective()} about ${getNounAmount()} $adjective $nounPlural"
         val setup4 = "$setup2Adj $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2"
         val setup5 = "$articleRandom $nounSingle is what $nounPlural need in order to $transVerb2 ${getNounAmount()} $nounPlural2"
-        val setup6 = "$nounSingle ${verbSingle.trim()} no ${getNounSingleton().second}, ${getNounSingleton().second} ${verbSingle.trim()} no ${getNounSingleton().second}"
+        val setup6 = "$nounSingle $verbSingle  no ${getNounSingleton().second}, ${getNounSingleton().second} $verbSingle no ${getNounSingleton().second}"
         val setup7 = "${getReciprStart()} when $article $nounSingle and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}"
         val setup8 = "${getReciprStart()} when ${getNounAmount()} $nounPlural and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}"
         val setup9 = "if you don't want to $linkingVerb ${getBadVerb()}, it ${getModalVerb()} help if you are ${getGoodVerb().second}"
@@ -35,10 +35,11 @@ class WordPlay {
         val setup12 = "${getStarterWord()} $adjective $nounPlural can't ${getTransitiveVerb()} ${getNounAmount()} $nounPlural2, ${getInterimWord()} $nameableArticle $nameableNoun will"
         val setup13 = "the plan is simple: we get exactly $bs $nounPlural, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}"
         val setup14 = "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs on a scale to $scale. ${getReaction()}"
-        val setup15 = "$setup15Adj1 $physicalNoun ${verbSingle.trim()} no ${getNounSingleton().second}, $setup15Adj3 $nounSingle2 ${verbSingle.trim()} no ${getNounSingleton().second}"
+        val setup15 = "$setup15Adj1 $physicalNoun $verbSingle no ${getNounSingleton().second}, $setup15Adj3 $nounSingle2 $verbSingle no ${getNounSingleton().second}"
         val setup16 = "behind every $adjective $nounSingle there is $article2 $nounSingle2 standing behind them"
         val setup17 = getPreMadeStrings(bs)
-        return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14, setup15, setup16, setup17).random()
+        val setup18 = "$nounSingle is the only thing more $adjective than $nounPlural"
+        return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14, setup15, setup16, setup17, setup18).random()
     }
 
     fun getPreMadeStrings(bs: Double): String {
@@ -332,7 +333,7 @@ class WordPlay {
             Pair("a", "cruelty"),
             Pair("an", "armageddon"),
             Pair("a", "gamble"),
-            Pair("a", "lesbian"),
+            Pair("a", "slut"),
             Pair("a", "journalist"),
             Pair("a", "liar"),
             Pair("a", "nerd"),
@@ -638,24 +639,24 @@ class WordPlay {
 
     fun getVerbSingle(): Pair<String, String> {
         val wordList: List<Pair<String, String>> = listOf(
-            Pair("slays ", getAdjective().second + " " + getNoun()),
-            Pair("dwells on ", getAdjective().second + " " + getNoun()),
-            Pair("listens to ", getAdjective().second + " " + getNoun()),
-            Pair("summons dead ", getNoun()),
-            Pair("jumps around ", getNoun()),
-            Pair("decommissions ", getAdjective().second + " " + getNoun()),
-            Pair("applauds ", getAdjective().second + " " + getNoun()),
-            Pair("dates ", getNoun()),
+            Pair("slays", getAdjective().second + " " + getNoun()),
+            Pair("dwells on", getAdjective().second + " " + getNoun()),
+            Pair("listens to", getAdjective().second + " " + getNoun()),
+            Pair("summons", getNoun()),
+            Pair("jumps around", getNoun()),
+            Pair("decommissions", getAdjective().second + " " + getNoun()),
+            Pair("applauds", getAdjective().second + " " + getNoun()),
+            Pair("dates", getNoun()),
             Pair("runs", ""),
             Pair("moves", ""),
-            Pair("reclassifies ", getNoun()),
+            Pair("reclassifies", getNoun()),
             Pair("leaves", ""),
             Pair("shoves", ""),
             Pair("helps", ""),
-            Pair("tries to kiss ", getAdjective().second + " " + getNoun()),
-            Pair("kidnaps ", getNoun()),
-            Pair("eats ", getAdjective().second + " " + getNoun()),
-            Pair("dreams about ", getNoun())
+            Pair("tries to kiss", getAdjective().second + " " + getNoun()),
+            Pair("kidnaps", getNoun()),
+            Pair("eats", getAdjective().second + " " + getNoun()),
+            Pair("dreams about", getNoun())
         )
         return wordList.random()
     }
