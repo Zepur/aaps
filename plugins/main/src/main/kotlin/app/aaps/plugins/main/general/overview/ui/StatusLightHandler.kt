@@ -139,7 +139,10 @@ class StatusLightHandler @Inject constructor(
         } else {
             rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirNormalColor)
         }
-        icon?.imageTintList = ColorStateList.valueOf(colorToUse)
+        icon?.let {
+            it.imageTintList = ColorStateList.valueOf(colorToUse)
+            it.imageAlpha = 255
+        }
     }
 
     private suspend fun handleUsage(view: TextView?, units: String) {

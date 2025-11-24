@@ -72,6 +72,7 @@
             app:layout_constraintTop_toTopOf="@+id/long_avg_delta"
             tools:text="n/a"
             android:textAppearance="@style/TextAppearance.AppCompat.Small"
+            android:textColor="@color/coldBlueWhite"
             tools:ignore="HardcodedText" />
 
     </LinearLayout>
@@ -286,7 +287,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             app:srcCompat="@drawable/ic_bolus_pink"
-            app:tint="@color/gradient_light"
+            app:tint="@color/coldBlueWhite"
             android:contentDescription="@string/iob" />
 
         <TextView
@@ -299,6 +300,7 @@
             tools:text="n/a"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium"
             android:textStyle="bold"
+            android:textColor="@color/coldBlueWhite"
             tools:ignore="HardcodedText" />
     </LinearLayout>
 
@@ -320,7 +322,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:background="@drawable/anim_carbs_pink"
-            app:tint="@color/gradient_light"
+            app:tint="@color/coldBlueWhite"
             android:contentDescription="@string/cob" />
 
         <TextView
@@ -333,6 +335,7 @@
             tools:text="n/a"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium"
             android:textStyle="bold"
+            android:textColor="@color/coldBlueWhite"
             tools:ignore="HardcodedText" />
     </LinearLayout>
 
@@ -354,6 +357,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             app:srcCompat="@drawable/ic_patch_pump_outline"
+            android:background="@color/transparent"
             android:alpha="1"
             android:contentDescription="@string/cob" />
 
@@ -387,7 +391,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             app:srcCompat="@drawable/ic_cp_basal_no_tbr"
-            app:tint="@color/gradient_light"
+            app:tint="@color/coldBlueWhite"
             android:contentDescription="@string/basal" />
 
         <TextView
@@ -400,6 +404,7 @@
             tools:text="n/a"
             android:textAppearance="@style/TextAppearance.AppCompat.Medium"
             android:textStyle="bold"
+            android:textColor="@color/coldBlueWhite"
             tools:ignore="HardcodedText" />
     </LinearLayout>
 
