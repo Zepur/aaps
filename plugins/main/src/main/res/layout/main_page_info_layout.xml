@@ -23,9 +23,10 @@
         <LinearLayout
             android:id="@+id/inside_left_layout"
             android:layout_width="0dp"
-            android:layout_weight="0.16"
+            android:layout_weight="0.24"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
+            android:gravity="end"
+            android:paddingEnd="10dp"
             android:orientation="vertical">
 
             <LinearLayout
@@ -40,7 +41,7 @@
                     android:id="@+id/arrow"
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:layout_marginBottom="18dp"
+                    android:layout_marginBottom="8dp"
                     android:layout_gravity="center_vertical"
                     android:contentDescription="@string/trend_arrow" />
 
@@ -112,7 +113,7 @@
         <LinearLayout
             android:id="@+id/inside_mid_layout"
             android:layout_width="0dp"
-            android:layout_weight="0.68"
+            android:layout_weight="0.5"
             android:layout_height="match_parent"
             android:gravity="center"
             android:orientation="vertical">
@@ -121,8 +122,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 tools:text="00.0"
-                android:fontFamily="@font/fira_code_medium"
-                android:textSize="80sp"
+                android:fontFamily="@font/Khand_Variable"
+                android:textSize="90sp"
                 android:textStyle="bold"
                 tools:ignore="HardcodedText" />
         </LinearLayout>
@@ -131,8 +132,9 @@
             android:id="@+id/inside_right_layout"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:layout_weight="0.16"
+            android:gravity="start"
+            android:paddingStart="10dp"
+            android:layout_weight="0.24"
             android:orientation="vertical">
 
             <LinearLayout
@@ -148,7 +150,7 @@
                     android:id="@+id/aps_mode"
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:layout_marginBottom="18dp"
+                    android:layout_marginBottom="8dp"
                     android:layout_gravity="center_horizontal"
                     app:srcCompat="@drawable/ic_loop_closed"
                     android:contentDescription="@string/aps_mode_title" />
