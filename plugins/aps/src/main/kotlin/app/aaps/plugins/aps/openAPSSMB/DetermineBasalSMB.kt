@@ -119,7 +119,7 @@ class DetermineBasalSMB @Inject constructor(
 
         // experimental. 77.5 == 4.3
         val convertedBG = convert_bg(currentBG)
-        if (currentBG < 4.3 && rate != 0.0) {
+        if (currentBG < 77.5 && rate != 0.0) {
             val reasonString = "BG too low for correction, ignoring $rate at bg $convertedBG"
             reason(rT,reasonString)
             return rT
