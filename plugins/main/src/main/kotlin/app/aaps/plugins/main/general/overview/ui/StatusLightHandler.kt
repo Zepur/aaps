@@ -117,7 +117,7 @@ class StatusLightHandler @Inject constructor(
         val resUrgent = preferences.get(criticalSetting)
         val resWarn = preferences.get(warnSetting)
         val extraTextra = "_$level+_${icon.toString()[0]}"
-        if (level > 0) view?.text = " " + decimalFormatter.to0Decimal(level, units)
+        if (level > 0) view?.text = extraTextra
         else view?.text = ""
         warnColors.setColorInverse(view, level, resWarn, resUrgent)
         val lowColor = rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirLowColor)
