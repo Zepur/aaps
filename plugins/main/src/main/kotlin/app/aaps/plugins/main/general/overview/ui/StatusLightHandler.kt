@@ -134,24 +134,15 @@ class StatusLightHandler @Inject constructor(
             handleLevel(view, criticalSetting, warnSetting, level, units)
         }
 
-        if (level <= maxReading) {
-            @Suppress("SetTextI18n")
-            view?.text = "?${decimalFormatter.to0Decimal(maxReading)}+$units"
-            val colorToUse = rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirLowColor)
-            icon?.let {
-                it.imageTintList = ColorStateList.valueOf(colorToUse)
-                it.imageAlpha = 255
-                it.alpha = 1.0f
-            }
+        val colorToUse = if (level <= maxReading) {
+            rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirLowColor)
         } else {
-            @Suppress("SetTextI18n")
-            view?.text = "+${decimalFormatter.to0Decimal(maxReading)}+$units"
-            val colorToUse = rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirNormalColor)
-            icon?.let {
-                it.imageTintList = ColorStateList.valueOf(colorToUse)
-                it.imageAlpha = 255
-                it.alpha = 1.0f
-            }
+            rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirNormalColor)
+        }
+        icon?.let {
+            it.imageTintList = ColorStateList.valueOf(colorToUse)
+            it.imageAlpha = 255
+            it.alpha = 1.0f
         }
     }
 

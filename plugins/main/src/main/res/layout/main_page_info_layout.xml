@@ -348,15 +348,14 @@
         app:layout_constraintEnd_toStartOf="@+id/basal_layout"
         app:layout_constraintStart_toEndOf="@+id/cob_layout"
         app:layout_constraintTop_toTopOf="@+id/cob_layout"
-        tools:ignore="UseCompoundDrawables"
-        android:focusable="true">
+        tools:ignore="UseCompoundDrawables">
 
         <ImageView
             android:id="@+id/remicon"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            app:srcCompat="@drawable/ic_patch_pump_outline"
+            app:srcCompat="@drawable/reservoir"
             android:background="@color/transparent"
             app:tint="@color/coldBlueWhite"
             android:contentDescription="@string/cob" />
