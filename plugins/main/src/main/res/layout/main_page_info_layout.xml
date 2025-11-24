@@ -354,14 +354,14 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             app:srcCompat="@drawable/ic_patch_pump_outline"
-            app:tint="@color/gradient_light"
+            android:alpha="1"
             android:contentDescription="@string/cob" />
 
         <TextView
             android:id="@+id/insulin_remaining_in_pod_text"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
+            android:gravity="center_horizontal"
             android:paddingTop="3dp"
             android:paddingBottom="3dp"
             tools:text="n/a"
