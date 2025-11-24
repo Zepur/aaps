@@ -132,9 +132,6 @@ class StatusLightHandler @Inject constructor(
             view?.setTextColor(rh.gac(view.context, app.aaps.core.ui.R.attr.defaultTextColor))
         } else {
             handleLevel(view, criticalSetting, warnSetting, level, units)
-            @Suppress("SetTextI18n")
-            view?.text = "${icon?.toString()}"
-            view?.setTextColor(rh.gac(view.context, app.aaps.core.ui.R.attr.reservoirLowColor))
         }
         val warnThreshold = preferences.get(warnSetting)
         val colorToUse = if (level <= warnThreshold) {

@@ -974,7 +974,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             null,
             binding.statusLightsLayout.pbAge,
             binding.statusLightsLayout.pbLevel,
-            binding.infoLayout.insulinRemainingInPodIcon
+            binding.infoLayout.remicon
         )
     }
 
