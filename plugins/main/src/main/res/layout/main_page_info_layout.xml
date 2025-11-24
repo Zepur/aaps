@@ -22,11 +22,9 @@
 
         <LinearLayout
             android:id="@+id/inside_left_layout"
-            android:layout_width="0dp"
-            android:layout_weight="0.24"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="end"
-            android:paddingEnd="10dp"
+            android:gravity="center_horizontal"
             android:orientation="vertical">
 
             <LinearLayout
@@ -112,36 +110,43 @@
 
         <LinearLayout
             android:id="@+id/inside_mid_layout"
-            android:layout_width="0dp"
-            android:layout_weight="0.5"
+            android:layout_width="wrap_content"
             android:layout_height="match_parent"
+            android:paddingStart="26dp"
+            android:paddingEnd="26dp"
             android:gravity="center"
             android:orientation="vertical">
+            <ImageView
+                android:id="@+id/bg_quality"
+                app:layout_constraintStart_toStartOf="@+id/bg"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:contentDescription="@string/a11y_bg_quality"
+                tools:ignore="HardcodedText" />
             <TextView
                 android:id="@+id/bg"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 tools:text="00.0"
                 android:fontFamily="@font/khand_variable"
-                android:textSize="90sp"
+                android:textSize="102sp"
                 android:textStyle="bold"
                 tools:ignore="HardcodedText" />
         </LinearLayout>
 
         <LinearLayout
             android:id="@+id/inside_right_layout"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:gravity="start"
-            android:paddingStart="10dp"
-            android:layout_weight="0.24"
+            android:gravity="center_horizontal"
             android:orientation="vertical">
 
             <LinearLayout
                 android:id="@+id/aps_mode_layout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
                 tools:ignore="UseCompoundDrawables">
@@ -232,15 +237,6 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-
-    <ImageView
-        android:id="@+id/bg_quality"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:contentDescription="@string/a11y_bg_quality"
-        tools:ignore="HardcodedText" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
