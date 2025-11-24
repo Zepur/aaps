@@ -76,11 +76,11 @@ class StatusLightHandler @Inject constructor(
             )
         } else {
             if (cannulaUsage != null) scope.launch { handleUsage(cannulaUsage, insulinUnit) }
-            handleLevel(reservoirLevel, IntKey.OverviewResCritical, IntKey.OverviewResWarning, pump.reservoirLevel, insulinUnit, null)
+            handleLevel(reservoirLevel, IntKey.OverviewResCritical, IntKey.OverviewResWarning, pump.reservoirLevel, insulinUnit)
         }
         if (!config.AAPSCLIENT) {
             if (bgSource.sensorBatteryLevel != -1)
-                handleLevel(sensorBatteryLevel, IntKey.OverviewSbatCritical, IntKey.OverviewSbatWarning, bgSource.sensorBatteryLevel.toDouble(), "%", null)
+                handleLevel(sensorBatteryLevel, IntKey.OverviewSbatCritical, IntKey.OverviewSbatWarning, bgSource.sensorBatteryLevel.toDouble(), "%")
             else
                 sensorBatteryLevel?.text = ""
         }
@@ -92,7 +92,7 @@ class StatusLightHandler @Inject constructor(
             val erosBatteryLinkAvailable = pump.model() == PumpType.OMNIPOD_EROS && pump.isUseRileyLinkBatteryLevel()
 
             if (pump.model().supportBatteryLevel || erosBatteryLinkAvailable) {
-                handleLevel(batteryLevel, IntKey.OverviewBattCritical, IntKey.OverviewBattWarning, pump.batteryLevel.toDouble(), "%", null)
+                handleLevel(batteryLevel, IntKey.OverviewBattCritical, IntKey.OverviewBattWarning, pump.batteryLevel.toDouble(), "%")
             } else {
                 batteryLevel?.text = rh.gs(app.aaps.core.ui.R.string.value_unavailable_short)
                 batteryLevel?.setTextColor(rh.gac(batteryLevel.context, app.aaps.core.ui.R.attr.defaultTextColor))
@@ -113,15 +113,12 @@ class StatusLightHandler @Inject constructor(
     }
 
     @SuppressLint("SetTextI18n")
-    private fun handleLevel(view: TextView?, criticalSetting: IntKey, warnSetting: IntKey, level: Double, units: String, icon: ImageView?) {
+    private fun handleLevel(view: TextView?, criticalSetting: IntKey, warnSetting: IntKey, level: Double, units: String) {
         val resUrgent = preferences.get(criticalSetting)
         val resWarn = preferences.get(warnSetting)
-        val extraTextra = "_$level+_${icon.toString()[0]}"
-        if (level > 0) view?.text = extraTextra
+        if (level > 0) view?.text = " " + decimalFormatter.to0Decimal(level, units)
         else view?.text = ""
         warnColors.setColorInverse(view, level, resWarn, resUrgent)
-        val lowColor = rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirLowColor)
-        icon?.imageTintList = ColorStateList.valueOf(lowColor)
     }
 
     // Omnipod only reports reservoir level when it's 50 units or less, so we display "50+U" for any value > 50
@@ -132,13 +129,20 @@ class StatusLightHandler @Inject constructor(
         if (level >= maxReading) {
             @Suppress("SetTextI18n")
             view?.text = "${decimalFormatter.to0Decimal(maxReading)}+$units"
-
-            val normalColor = rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirNormalColor)
-            icon?.imageTintList = ColorStateList.valueOf(normalColor)
             view?.setTextColor(rh.gac(view.context, app.aaps.core.ui.R.attr.defaultTextColor))
         } else {
-            handleLevel(view, criticalSetting, warnSetting, level, units, icon)
+            handleLevel(view, criticalSetting, warnSetting, level, units)
+            @Suppress("SetTextI18n")
+            view?.text = "${icon?.toString()}"
+            view?.setTextColor(rh.gac(view.context, app.aaps.core.ui.R.attr.reservoirLowColor))
         }
+        val warnThreshold = preferences.get(warnSetting)
+        val colorToUse = if (level <= warnThreshold) {
+            rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirLowColor)
+        } else {
+            rh.gac(icon?.context, app.aaps.core.ui.R.attr.reservoirNormalColor)
+        }
+        icon?.imageTintList = ColorStateList.valueOf(colorToUse)
     }
 
     private suspend fun handleUsage(view: TextView?, units: String) {
