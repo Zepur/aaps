@@ -358,7 +358,7 @@
             android:layout_gravity="center_horizontal"
             app:srcCompat="@drawable/ic_patch_pump_outline"
             android:background="@color/transparent"
-            android:alpha="1"
+            app:tint="@color/coldBlueWhite"
             android:contentDescription="@string/cob" />
 
         <TextView
