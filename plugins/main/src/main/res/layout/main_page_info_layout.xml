@@ -354,6 +354,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:background="@drawable/ic_patch_pump_outline"
+            app:tint="@color/gradient_light"
             android:contentDescription="@string/cob" />
 
         <TextView
