@@ -40,7 +40,7 @@ class SingleFragmentActivity : DaggerAppCompatActivityWithResult() {
             ).commit()
         }
 
-        overview.setVersionView(findViewById<TextView>(R.id.version))
+        // overview.setVersionView(findViewById<TextView>(R.id.version))
         // Add menu items without overriding methods in the Activity
         addMenuProvider(object : MenuProvider {
             override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
