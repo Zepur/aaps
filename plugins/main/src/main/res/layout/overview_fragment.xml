@@ -254,6 +254,7 @@
                 android:textAppearance="?android:attr/textAppearanceSmall"
                 android:textColor="@color/colorOnPrimaryDefault"
                 android:textSize="15sp"
+                android:fontFamily="@font/khand_variable"
                 android:alpha="0.7"
                 tools:text="Reason: SMB enabled for COB of 20. Setting temp basal." />
 
