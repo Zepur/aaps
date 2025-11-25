@@ -13,8 +13,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:baselineAligned="false"
-        android:elevation="3dp"
-        android:gravity="center_horizontal"
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -24,8 +22,10 @@
             android:id="@+id/inside_left_layout"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:gravity="start"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="10dp">
 
             <LinearLayout
                 android:id="@+id/iob_layout"
@@ -41,8 +41,6 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center_horizontal"
-                    android:paddingTop="3dp"
-                    android:paddingBottom="3dp"
                     android:textAppearance="@style/TextMedium"
                     android:textColor="@color/coldBlueWhite"
                     android:textStyle="bold"
@@ -111,12 +109,11 @@
 
         <LinearLayout
             android:id="@+id/inside_mid_layout"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical"
-            android:paddingStart="36dp"
-            android:paddingEnd="36dp">
+            android:orientation="vertical">
 
             <ImageView
                 android:id="@+id/bg_quality"
@@ -146,7 +143,9 @@
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingStart="10dp"
+            android:paddingEnd="20dp">
 
             <LinearLayout
                 android:id="@+id/insulin_remaining_in_pod"
@@ -243,8 +242,10 @@
         </LinearLayout>
     </LinearLayout>
 
-    <androidx.constraintlayout.widget.Guideline android:layout_width="wrap_content"
-        android:layout_height="wrap_content" />
+    <androidx.constraintlayout.widget.Guideline
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintGuide_percent="2.136646" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
