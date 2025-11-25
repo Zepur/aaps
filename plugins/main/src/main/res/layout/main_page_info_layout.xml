@@ -51,58 +51,42 @@
                     android:layout_width="26dp"
                     android:layout_height="26dp"
                     android:layout_gravity="center"
+                    android:layout_marginStart="10dp"
                     android:contentDescription="@string/iob"
                     app:srcCompat="@drawable/ic_bolus_pink"
                     app:tint="@color/coldBlueWhite" />
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/arrows_layout"
+                android:id="@+id/insulin_remaining_in_pod"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
                 android:layout_weight="1"
-                android:focusable="true"
-                android:gravity="center"
-                android:orientation="horizontal"
-                tools:ignore="UseCompoundDrawables">
-
-                <ImageView
-                    android:id="@+id/arrow"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center_vertical"
-                    android:contentDescription="@string/trend_arrow" />
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/cob_layout"
-                android:layout_width="wrap_content"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:focusable="true"
                 android:gravity="center"
                 android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
 
                 <TextView
-                    android:id="@+id/cob"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/insulin_remaining_in_pod_text"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
+                    android:paddingTop="3dp"
+                    android:paddingBottom="3dp"
                     android:textAppearance="@style/TextMedium"
-                    android:textColor="@color/coldBlueWhite"
                     android:textStyle="bold"
                     tools:ignore="HardcodedText"
                     tools:text="n/a" />
 
                 <ImageView
-                    android:id="@+id/carbs_icon"
+                    android:id="@+id/remicon"
                     android:layout_width="26dp"
                     android:layout_height="26dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/anim_carbs_pink"
+                    android:background="@color/transparent"
+                    android:layout_marginStart="10dp"
                     android:contentDescription="@string/cob"
+                    app:srcCompat="@drawable/reservoir"
                     app:tint="@color/coldBlueWhite" />
             </LinearLayout>
         </LinearLayout>
@@ -148,35 +132,22 @@
             android:paddingEnd="20dp">
 
             <LinearLayout
-                android:id="@+id/insulin_remaining_in_pod"
+                android:id="@+id/arrows_layout"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
                 android:layout_weight="1"
+                android:focusable="true"
                 android:gravity="center"
                 android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
 
                 <ImageView
-                    android:id="@+id/remicon"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_gravity="center"
-                    android:background="@color/transparent"
-                    android:contentDescription="@string/cob"
-                    app:srcCompat="@drawable/reservoir"
-                    app:tint="@color/coldBlueWhite" />
-
-                <TextView
-                    android:id="@+id/insulin_remaining_in_pod_text"
+                    android:id="@+id/arrow"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:paddingTop="3dp"
-                    android:paddingBottom="3dp"
-                    android:textAppearance="@style/TextMedium"
-                    android:textStyle="bold"
-                    tools:ignore="HardcodedText"
-                    tools:text="n/a" />
+                    android:layout_height="match_parent"
+                    android:layout_gravity="center_vertical"
+                    android:contentDescription="@string/trend_arrow" />
+
             </LinearLayout>
 
             <LinearLayout
@@ -206,38 +177,6 @@
                     android:textStyle="bold"
                     android:visibility="gone"
                     tools:ignore="HardcodedText" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/basal_layout"
-                android:layout_width="wrap_content"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="horizontal"
-                tools:ignore="UseCompoundDrawables">
-
-                <ImageView
-                    android:id="@+id/base_basal_icon"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_gravity="center"
-                    android:contentDescription="@string/basal"
-                    app:srcCompat="@drawable/ic_cp_basal_no_tbr"
-                    app:tint="@color/coldBlueWhite" />
-
-                <TextView
-                    android:id="@+id/base_basal"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:paddingTop="3dp"
-                    android:paddingBottom="3dp"
-                    android:textAppearance="@style/TextMedium"
-                    android:textColor="@color/coldBlueWhite"
-                    android:textStyle="bold"
-                    tools:ignore="HardcodedText"
-                    tools:text="n/a" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

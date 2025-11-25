@@ -45,6 +45,27 @@
             android:visibility="gone"
             app:srcCompat="@drawable/ic_arrow_drop_down_white_24dp" />
 
+        <LinearLayout
+            android:id="@+id/basal_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraingBottom_toBottomOf="parent" >
+
+            <TextView
+                android:id="@+id/base_basal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="3dp"
+                android:paddingBottom="3dp"
+                android:textAppearance="@style/TextMedium"
+                android:textColor="@color/coldBlueWhite"
+                android:textStyle="bold" />
+        </LinearLayout>
+
     </RelativeLayout>
 
     <LinearLayout
