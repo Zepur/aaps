@@ -12,12 +12,12 @@
         android:id="@+id/outside_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:elevation="3dp"
         android:gravity="center_horizontal"
         android:orientation="horizontal"
-        android:elevation="3dp"
-        android:baselineAligned="false"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
@@ -31,19 +31,18 @@
                 android:id="@+id/iob_layout"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
+                android:layout_weight="0.32"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:background="@drawable/my_border"
-                android:layout_weight="0.32"
                 tools:ignore="UseCompoundDrawables">
 
                 <ImageView
                     android:layout_width="26dp"
                     android:layout_height="26dp"
                     android:layout_gravity="center_horizontal"
+                    android:contentDescription="@string/iob"
                     app:srcCompat="@drawable/ic_bolus_pink"
-                    app:tint="@color/coldBlueWhite"
-                    android:contentDescription="@string/iob" />
+                    app:tint="@color/coldBlueWhite" />
 
                 <TextView
                     android:id="@+id/iob"
@@ -52,31 +51,30 @@
                     android:gravity="center_horizontal"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
-                    tools:text="n/a"
                     android:textAppearance="@style/TextMedium"
-                    android:textStyle="bold"
                     android:textColor="@color/coldBlueWhite"
-                    tools:ignore="HardcodedText" />
+                    android:textStyle="bold"
+                    tools:ignore="HardcodedText"
+                    tools:text="n/a" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/arrows_layout"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
-                android:orientation="vertical"
-                tools:ignore="UseCompoundDrawables"
-                android:gravity="center"
-                android:background="@drawable/my_border"
                 android:layout_weight="0.36"
-                android:focusable="true">
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                tools:ignore="UseCompoundDrawables">
 
                 <ImageView
                     android:id="@+id/arrow"
                     android:layout_width="26dp"
                     android:layout_height="26dp"
+                    android:layout_gravity="center_vertical"
                     android:layout_marginTop="6dp"
                     android:layout_marginBottom="6dp"
-                    android:layout_gravity="center_vertical"
                     android:contentDescription="@string/trend_arrow" />
 
             </LinearLayout>
@@ -85,12 +83,11 @@
                 android:id="@+id/cob_layout"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
+                android:layout_weight="0.32"
+                android:focusable="true"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
-                tools:ignore="UseCompoundDrawables"
-                android:background="@drawable/my_border"
-                android:layout_weight="0.32"
-                android:focusable="true">
+                tools:ignore="UseCompoundDrawables">
 
                 <ImageView
                     android:id="@+id/carbs_icon"
@@ -98,8 +95,8 @@
                     android:layout_height="26dp"
                     android:layout_gravity="center_horizontal"
                     android:background="@drawable/anim_carbs_pink"
-                    app:tint="@color/coldBlueWhite"
-                    android:contentDescription="@string/cob" />
+                    android:contentDescription="@string/cob"
+                    app:tint="@color/coldBlueWhite" />
 
                 <TextView
                     android:id="@+id/cob"
@@ -108,11 +105,11 @@
                     android:gravity="center_horizontal"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
-                    tools:text="n/a"
                     android:textAppearance="@style/TextMedium"
-                    android:textStyle="bold"
                     android:textColor="@color/coldBlueWhite"
-                    tools:ignore="HardcodedText" />
+                    android:textStyle="bold"
+                    tools:ignore="HardcodedText"
+                    tools:text="n/a" />
             </LinearLayout>
         </LinearLayout>
 
@@ -120,36 +117,36 @@
             android:id="@+id/inside_mid_layout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingStart="56dp"
-            android:paddingEnd="56dp"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingStart="56dp"
+            android:paddingEnd="56dp">
 
             <ImageView
                 android:id="@+id/bg_quality"
-                app:layout_constraintStart_toStartOf="@+id/bg"
-                app:layout_constraintTop_toTopOf="parent"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:contentDescription="@string/a11y_bg_quality"
                 android:gravity="center_horizontal"
                 android:visibility="gone"
-                android:contentDescription="@string/a11y_bg_quality"
+                app:layout_constraintStart_toStartOf="@+id/bg"
+                app:layout_constraintTop_toTopOf="parent"
                 tools:ignore="HardcodedText" />
 
             <TextView
                 android:id="@+id/bg"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                tools:text="00.0"
-                android:fontFamily="@font/khand_variable"
-                app:autoSizeTextType="uniform"
-                app:autoSizeMinTextSize="80sp"
                 android:background="@drawable/my_border"
-                app:autoSizeMaxTextSize="140sp"
-                app:autoSizeStepGranularity="2sp"
-                android:textStyle="bold"
+                android:fontFamily="@font/khand_variable"
                 android:gravity="center"
-                tools:ignore="HardcodedText" />
+                android:textStyle="bold"
+                app:autoSizeMaxTextSize="140sp"
+                app:autoSizeMinTextSize="80sp"
+                app:autoSizeStepGranularity="2sp"
+                app:autoSizeTextType="uniform"
+                tools:ignore="HardcodedText"
+                tools:text="00.0" />
         </LinearLayout>
 
         <LinearLayout
@@ -163,10 +160,9 @@
                 android:id="@+id/insulin_remaining_in_pod"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
+                android:layout_weight="0.32"
                 android:gravity="bottom"
                 android:orientation="vertical"
-                android:background="@drawable/my_border"
-                android:layout_weight="0.32"
                 tools:ignore="UseCompoundDrawables">
 
                 <ImageView
@@ -174,10 +170,10 @@
                     android:layout_width="26dp"
                     android:layout_height="26dp"
                     android:layout_gravity="center_horizontal"
-                    app:srcCompat="@drawable/reservoir"
                     android:background="@color/transparent"
-                    app:tint="@color/coldBlueWhite"
-                    android:contentDescription="@string/cob" />
+                    android:contentDescription="@string/cob"
+                    app:srcCompat="@drawable/reservoir"
+                    app:tint="@color/coldBlueWhite" />
 
                 <TextView
                     android:id="@+id/insulin_remaining_in_pod_text"
@@ -186,19 +182,18 @@
                     android:gravity="center_horizontal"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
-                    tools:text="n/a"
                     android:textAppearance="@style/TextMedium"
                     android:textStyle="bold"
-                    tools:ignore="HardcodedText" />
+                    tools:ignore="HardcodedText"
+                    tools:text="n/a" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/aps_mode_layout"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
-                android:gravity="center"
-                android:background="@drawable/my_border"
                 android:layout_weight="0.36"
+                android:gravity="center"
                 android:orientation="vertical"
                 tools:ignore="UseCompoundDrawables">
 
@@ -206,10 +201,10 @@
                     android:id="@+id/aps_mode"
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:layout_marginBottom="8dp"
                     android:layout_gravity="center_horizontal"
-                    app:srcCompat="@drawable/ic_loop_closed"
-                    android:contentDescription="@string/aps_mode_title" />
+                    android:layout_marginBottom="8dp"
+                    android:contentDescription="@string/aps_mode_title"
+                    app:srcCompat="@drawable/ic_loop_closed" />
 
                 <TextView
                     android:id="@+id/aps_mode_text"
@@ -229,10 +224,9 @@
                 android:id="@+id/basal_layout"
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
+                android:layout_weight="0.32"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:background="@drawable/my_border"
-                android:layout_weight="0.32"
                 tools:ignore="UseCompoundDrawables">
 
                 <ImageView
@@ -240,9 +234,9 @@
                     android:layout_width="26dp"
                     android:layout_height="26dp"
                     android:layout_gravity="center_horizontal"
+                    android:contentDescription="@string/basal"
                     app:srcCompat="@drawable/ic_cp_basal_no_tbr"
-                    app:tint="@color/coldBlueWhite"
-                    android:contentDescription="@string/basal" />
+                    app:tint="@color/coldBlueWhite" />
 
                 <TextView
                     android:id="@+id/base_basal"
@@ -251,11 +245,11 @@
                     android:gravity="center_horizontal"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
-                    tools:text="n/a"
                     android:textAppearance="@style/TextMedium"
-                    android:textStyle="bold"
                     android:textColor="@color/coldBlueWhite"
-                    tools:ignore="HardcodedText" />
+                    android:textStyle="bold"
+                    tools:ignore="HardcodedText"
+                    tools:text="n/a" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
