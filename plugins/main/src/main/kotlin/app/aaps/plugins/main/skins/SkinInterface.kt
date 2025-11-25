@@ -27,10 +27,6 @@ interface SkinInterface {
             iobLayoutParams.startToStart = ConstraintLayout.LayoutParams.UNSET
             iobLayoutParams.topToBottom = ConstraintLayout.LayoutParams.UNSET
             iobLayoutParams.topToTop = ConstraintLayout.LayoutParams.PARENT_ID
-            val cobLayoutParams = binding.infoLayout.cobLayout.layoutParams as ConstraintLayout.LayoutParams
-            cobLayoutParams.topToTop = ConstraintLayout.LayoutParams.PARENT_ID
-            val basalLayoutParams = binding.infoLayout.basalLayout.layoutParams as ConstraintLayout.LayoutParams
-            basalLayoutParams.topToTop = ConstraintLayout.LayoutParams.PARENT_ID
         }
     }
 

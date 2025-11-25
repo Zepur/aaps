@@ -223,9 +223,6 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
         binding.graphsLayout.bgGraph.gridLabelRenderer?.labelVerticalWidth = axisWidth
         binding.graphsLayout.bgGraph.layoutParams?.height = rh.dpToPx(300)
 
-        carbAnimation = binding.infoLayout.carbsIcon.background as AnimationDrawable?
-        carbAnimation?.setEnterFadeDuration(1200)
-        carbAnimation?.setExitFadeDuration(1200)
 
         binding.graphsLayout.bgGraph.setOnLongClickListener {
             overviewData.rangeToDisplay += 6
@@ -898,16 +895,8 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
     }
 
     private fun updateTemporaryBasal() {
-        val temporaryBasalText = overviewData.temporaryBasalText()
-        val temporaryBasalColor = overviewData.temporaryBasalColor(context)
-        val temporaryBasalIcon = overviewData.temporaryBasalIcon()
-        val temporaryBasalDialogText = overviewData.temporaryBasalDialogText()
         runOnUiThread {
             _binding ?: return@runOnUiThread
-            binding.infoLayout.baseBasal.text = temporaryBasalText
-            binding.infoLayout.baseBasal.setTextColor(temporaryBasalColor)
-            binding.infoLayout.baseBasalIcon.setImageResource(temporaryBasalIcon)
-            binding.infoLayout.basalLayout.setOnClickListener { activity?.let { OKDialog.show(it, rh.gs(app.aaps.core.ui.R.string.basal), temporaryBasalDialogText) } }
         }
     }
 
@@ -974,9 +963,6 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             if (config.APS && constraintsProcessed != null && lastRun != null) {
                 if (constraintsProcessed.carbsReq > 0) {
                     //only display carbsreq when carbs have not been entered recently
-                    if (lastCarbsTime < lastRun.lastAPSRun) {
-                        cobText += "\n" + constraintsProcessed.carbsReq + " " + rh.gs(app.aaps.core.ui.R.string.required)
-                    }
                     if (carbAnimation?.isRunning == false)
                         carbAnimation?.start()
                 } else {
@@ -984,7 +970,6 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
                     carbAnimation?.selectDrawable(0)
                 }
             }
-            binding.infoLayout.cob.text = cobText
         }
     }
 
