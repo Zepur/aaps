@@ -23,7 +23,7 @@
         <LinearLayout
             android:id="@+id/inside_left_layout"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:gravity="center_horizontal"
             android:orientation="vertical">
 
@@ -32,17 +32,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
                 android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
-
-                <ImageView
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_gravity="center_horizontal"
-                    android:contentDescription="@string/iob"
-                    app:srcCompat="@drawable/ic_bolus_pink"
-                    app:tint="@color/coldBlueWhite" />
 
                 <TextView
                     android:id="@+id/iob"
@@ -56,6 +48,14 @@
                     android:textStyle="bold"
                     tools:ignore="HardcodedText"
                     tools:text="n/a" />
+
+                <ImageView
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/iob"
+                    app:srcCompat="@drawable/ic_bolus_pink"
+                    app:tint="@color/coldBlueWhite" />
             </LinearLayout>
 
             <LinearLayout
@@ -65,16 +65,14 @@
                 android:layout_weight="1"
                 android:focusable="true"
                 android:gravity="center"
-                android:orientation="vertical"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
 
                 <ImageView
                     android:id="@+id/arrow"
-                    android:layout_width="30dp"
-                    android:layout_height="30dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:layout_gravity="center_vertical"
-                    android:layout_marginTop="3dp"
-                    android:layout_marginBottom="3dp"
                     android:contentDescription="@string/trend_arrow" />
 
             </LinearLayout>
@@ -85,31 +83,29 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:focusable="true"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
-
-                <ImageView
-                    android:id="@+id/carbs_icon"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:layout_gravity="center_horizontal"
-                    android:background="@drawable/anim_carbs_pink"
-                    android:contentDescription="@string/cob"
-                    app:tint="@color/coldBlueWhite" />
 
                 <TextView
                     android:id="@+id/cob"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
-                    android:paddingTop="3dp"
-                    android:paddingBottom="3dp"
+                    android:gravity="center"
                     android:textAppearance="@style/TextMedium"
                     android:textColor="@color/coldBlueWhite"
                     android:textStyle="bold"
                     tools:ignore="HardcodedText"
                     tools:text="n/a" />
+
+                <ImageView
+                    android:id="@+id/carbs_icon"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/anim_carbs_pink"
+                    android:contentDescription="@string/cob"
+                    app:tint="@color/coldBlueWhite" />
             </LinearLayout>
         </LinearLayout>
 
@@ -140,7 +136,7 @@
                 android:fontFamily="@font/khand_variable"
                 android:gravity="center"
                 android:textStyle="bold"
-                android:textSize="130sp"
+                android:textSize="134sp"
                 tools:ignore="HardcodedText"
                 tools:text="00.0" />
         </LinearLayout>
@@ -148,8 +144,8 @@
         <LinearLayout
             android:id="@+id/inside_right_layout"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
+            android:layout_height="match_parent"
+            android:gravity="center"
             android:orientation="vertical">
 
             <LinearLayout
@@ -157,15 +153,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
                 android:layout_weight="1"
-                android:gravity="bottom"
-                android:orientation="vertical"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
 
                 <ImageView
                     android:id="@+id/remicon"
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:layout_gravity="center_horizontal"
+                    android:layout_gravity="center"
                     android:background="@color/transparent"
                     android:contentDescription="@string/cob"
                     app:srcCompat="@drawable/reservoir"
@@ -175,7 +171,7 @@
                     android:id="@+id/insulin_remaining_in_pod_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
+                    android:gravity="center"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
                     android:textAppearance="@style/TextMedium"
@@ -190,26 +186,23 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:gravity="center"
-                android:orientation="vertical"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
 
                 <ImageView
                     android:id="@+id/aps_mode"
                     android:layout_width="30dp"
                     android:layout_height="30dp"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginBottom="8dp"
+                    android:layout_gravity="center"
                     android:contentDescription="@string/aps_mode_title"
                     app:srcCompat="@drawable/ic_loop_closed" />
 
                 <TextView
                     android:id="@+id/aps_mode_text"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_horizontal"
-                    android:paddingTop="3dp"
-                    android:paddingBottom="3dp"
-                    android:text="Open Loop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Opep"
                     android:textAppearance="@style/TextMedium"
                     android:textStyle="bold"
                     android:visibility="gone"
@@ -221,15 +214,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="0dp"
                 android:layout_weight="1"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
+                android:gravity="center"
+                android:orientation="horizontal"
                 tools:ignore="UseCompoundDrawables">
 
                 <ImageView
                     android:id="@+id/base_basal_icon"
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:layout_gravity="center_horizontal"
+                    android:layout_gravity="center"
                     android:contentDescription="@string/basal"
                     app:srcCompat="@drawable/ic_cp_basal_no_tbr"
                     app:tint="@color/coldBlueWhite" />
@@ -238,7 +231,7 @@
                     android:id="@+id/base_basal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:gravity="center_horizontal"
+                    android:gravity="center"
                     android:paddingTop="3dp"
                     android:paddingBottom="3dp"
                     android:textAppearance="@style/TextMedium"
