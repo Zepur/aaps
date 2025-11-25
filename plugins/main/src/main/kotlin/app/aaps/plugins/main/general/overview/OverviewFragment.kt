@@ -862,7 +862,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
 
             val qualityIcon = bgQualityCheck.icon()
             if (qualityIcon != 0) {
-                binding.infoLayout.bgQuality.visibility = View.VISIBLE
+                // binding.infoLayout.bgQuality.visibility = View.VISIBLE
                 binding.infoLayout.bgQuality.setImageResource(qualityIcon)
                 binding.infoLayout.bgQuality.contentDescription = rh.gs(R.string.a11y_bg_quality) + " " + bgQualityCheck.stateDescription()
                 binding.infoLayout.bgQuality.setOnClickListener {
