@@ -16,6 +16,7 @@ class WordPlay {
         val (verbSingle, nounMulti) = getVerbSingle()
         val linkingVerb = getLinkingVerb()
         val (nameableArticle, nameableNoun) = getNameableNounSingular()
+        val (nameableArticle2, nameableNoun2) = getNameableNounSingular()
         val nounPlural = getNoun()
         val nounPlural2 = getNoun()
         val (physicalArticle, physicalNoun) = getPhysicalNounSingle()
@@ -28,7 +29,7 @@ class WordPlay {
         val setup3 = "$linkingVerb ${getDojective()} about ${getNounAmount()} $adjective $nounPlural"
         val setup4 = "$setup2Adj $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2"
         val setup5 = "$articleRandom $nounSingle is what $nounPlural need in order to $transVerb2 ${getNounAmount()} $nounPlural2"
-        val setup6 = "$nounSingle $verbSingle  no ${getNounSingleton().second}, ${getNounSingleton().second} $verbSingle no ${getNounSingleton().second}"
+        val setup6 = "$nameableArticle $nameableNoun $verbSingle no ${getNounSingleton().second}, $nameableArticle2 $nameableNoun2 $verbSingle no ${getNounSingleton().second}"
         val setup7 = "${getReciprStart()} when $article $nounSingle and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}"
         val setup8 = "${getReciprStart()} when ${getNounAmount()} $nounPlural and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}"
         val setup9 = "if you don't want to $linkingVerb ${getBadVerb()}, it ${getModalVerb()} help if you are ${getGoodVerb().second}"
