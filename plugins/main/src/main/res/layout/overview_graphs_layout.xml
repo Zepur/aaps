@@ -51,8 +51,7 @@
             android:layout_height="0dp"
             android:gravity="center"
             android:orientation="horizontal"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraingBottom_toBottomOf="parent" >
+            app:layout_constraintEnd_toEndOf="parent">
 
             <TextView
                 android:id="@+id/base_basal"
