@@ -104,10 +104,10 @@ import kotlin.math.max
     }
 
     fun addTargetLine() {
-        addSeries(overviewData.temporaryTargetSeries as LineGraphSeries<DataPoint>)
+        // addSeries(overviewData.temporaryTargetSeries as LineGraphSeries<DataPoint>)
     }
 
-    fun addLimitLine(fromTime: Long, toTime: Long,yValue: Double) {
+    fun addLimitLine(fromTime: Long, toTime: Long, yValue: Double) {
 
         val linePoints = arrayOf(
             DataPoint(fromTime.toDouble(), yValue),

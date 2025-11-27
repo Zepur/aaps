@@ -47,16 +47,37 @@ class WordPlay {
                 )
             } of the $goodAdj $nounPlural2 from ${getPlace()}! ${getReaction()}",
             "${getStarterWord()} $adjective $nounPlural can't ${getTransitiveVerb()} ${getNounAmount()} $nounPlural2, ${getInterimWord()} $nameableArticle $nameableNoun will",
-            "the plan is simple: we get exactly $bs $nounPlural, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}",
-            "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs on a scale to $scale. ${getReaction()}",
+            "the plan is simple: we get exactly ${bs.toInt()} $nounPlural, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}",
+            "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs of $scale. ${getReaction()}",
             "$setup15Adj1 $physicalNoun $verbSingle no ${getNounSingleton().second}, $setup15Adj3 $nounSingle2 $verbSingle no ${getNounSingleton().second}",
             "behind every $adjective $nounSingle there is $article2 $nounSingle2 standing behind them",
             getPreMadeStrings(bs),
             "$nounSingle is the only thing more $adjective than $nounPlural",
             "don't be a $bs inch ${getNounSingleton().second} to my $badAdj $nounSingle. or you WILL end up $badArticle $badAdj2 $nounSingle2",
             "$bs? really? $bs?!?! ${getReaction()}",
-            setup21()
+            setup21(),
+            "I saw $goodAdjArticle $goodAdj $nounPlural $transVerb $articleRandom $nounSingle, but they were just trying to $linkingVerb $badAdj. ${getReaction()}",
+            "Apparently, ${getNounAmount()} $nounPlural can't $transVerb a $physicalNoun without first ${getAction()}",
+            "We watched as ${getNounAmount()} $nounPlural tried to $transVerb $articleRandom $physicalNoun, ${getConsequence()}"
         ).random()
+    }
+
+    fun getConsequence(): String {
+        val wordList: List<String> = listOf(
+            "which led to a city-wide ban on interpretive dance",
+            "and now Tuesdays are held on a Wednesday, for safety reasons",
+            "which is why you should never trust a mannequin with a secret",
+            "resulting in a minor but persistent gravitational anomaly in the immediate area",
+            "and everyone involved received a strongly worded email about it",
+            "which caused a noticeable drop in the local WiFi speed",
+            "and the pigeons have been holding a grudge ever since",
+            "which briefly made existentialism a popular spectator sport",
+            "and now all the clocks in the building run slightly counter-clockwise",
+            "resulting in a formal apology from the laws of physics",
+            "and for a brief moment, everyone understood abstract algebra",
+            "which is why we can't have nice things"
+        )
+        return wordList.random()
     }
 
     fun setup21(): String {
@@ -67,7 +88,7 @@ class WordPlay {
         val action = getAction()
         val location = getPlace()
 
-        return "During the $adj1 $mainNoun incident in ${location}, $adj2Article $adj2 $sideNoun unexpectedly tried to ${action}, causing everyone to reconsider their priorities."
+        return "During the $adj1 $mainNoun incident in ${location}, $adj2Article $adj2 $sideNoun unexpectedly tried ${action}, ${getConsequence()}."
     }
 
     fun getAction(): String {
