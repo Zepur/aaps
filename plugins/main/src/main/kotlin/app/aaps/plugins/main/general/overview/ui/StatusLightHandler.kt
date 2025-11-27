@@ -117,7 +117,7 @@ class StatusLightHandler @Inject constructor(
         val resUrgent = preferences.get(criticalSetting)
         val resWarn = preferences.get(warnSetting)
         if (level > 0) view?.text = " " + decimalFormatter.to0Decimal(level, units)
-        else view?.text = ""
+        else view?.text = "-"
         warnColors.setColorInverse(view, level, resWarn, resUrgent)
     }
 

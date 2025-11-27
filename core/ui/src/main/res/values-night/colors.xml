@@ -218,7 +218,7 @@
     <!-- <color name="inRangeBackground">#A013A23C</color> -->
     <color name="inRangeBackground">@color/grad_blue_dark</color>
     <color name="baseBasal">#C83F51B5</color>
-    <color name="graphGrid">#67547D</color>
+    <color name="graphGrid">@color/colorPrimaryDark</color>
     <color name="warning">#ff1a1a</color>
     <color name="info">#77dd77</color>
     <color name="error_background">#66FC0000</color>
