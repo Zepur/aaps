@@ -60,14 +60,40 @@ class WordPlay {
     }
 
     fun setup21(): String {
-        val mainNoun = getNoun()
-        val sideNoun = getNoun()
-        val (adj1Article, adj1) = getAdjective()
+        val mainNoun = getNounSingleton().second
+        val sideNoun = getNounSingleton().second
+        val adj1 = getAdjective().second
         val (adj2Article, adj2) = getAdjective()
-        val action = getVerbSingle()
+        val action = getAction()
         val location = getPlace()
 
         return "During the $adj1 $mainNoun incident in ${location}, $adj2Article $adj2 $sideNoun unexpectedly tried to ${action}, causing everyone to reconsider their priorities."
+    }
+
+    fun getAction(): String {
+        val wordList: List<String> = listOf(
+            "misclassifying cloud formations",
+            "debugging their own childhood memories",
+            "reverse-engineering a sunset",
+            "cross-pollinating unrelated metaphors",
+            "misplacing entire afternoons",
+            "recalibrating their emotional firmware",
+            "speed-running their dental hygiene routine",
+            "accidentally summoning small bureaucracies",
+            "terra-forming houseplants one pot at a time",
+            "encrypting compliments before giving them",
+            "compressing awkward silences into ZIP files",
+            "misinterpreting astronomical events on purpose",
+            "soft-locking conversations mid-sentence",
+            "rerouting caffeine through questionable channels",
+            "benchmarking their social anxiety",
+            "defragmenting their priorities",
+            "misplacing context in high-traffic situations",
+            "stress-testing their own patience",
+            "downgrading their expectations manually",
+            "rerendering old regrets in higher resolution"
+        )
+        return wordList.random()
     }
 
     fun getPreMadeStrings(bs: Double): String {
