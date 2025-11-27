@@ -1,9 +1,14 @@
 package app.aaps.plugins.main.general.overview
 
 import kotlin.random.Random
+
 class WordPlay {
 
     fun createSentence(bs: Double): String {
+        return getSetup(bs)
+    }
+
+    fun getSetup(bs: Double): String {
         val transVerb = getTransitiveVerb()
         val transVerb2 = getTransitiveVerb()
         val (adjArticle, adjective) = getAdjective()
@@ -24,27 +29,45 @@ class WordPlay {
         val setup15Adj1 = listOf("$goodAdjArticle $goodAdj", physicalArticle).random()
         val setup15Adj3 = listOf("$goodAdjArticle $goodAdj", article2).random()
         val scale = Random.nextInt(6, 20).toString()
-        val setup1 = "${getStarterWord()} $adjective $nounPlural $transVerb ${getNoun()}, ${getInterimWord()} $nounPlural2 $transVerb2 $setup2Adj $nounSingle"
-        val setup2 = "${getStarterWord()} $adjArticle $adjective $physicalNoun $verbSingle $nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2"
-        val setup3 = "$linkingVerb ${getDojective()} about ${getNounAmount()} $adjective $nounPlural"
-        val setup4 = "$setup2Adj $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2"
-        val setup5 = "$articleRandom $nounSingle is what $nounPlural need in order to $transVerb2 ${getNounAmount()} $nounPlural2"
-        val setup6 = "$nameableArticle $nameableNoun $verbSingle no ${getNounSingleton().second}, $nameableArticle2 $nameableNoun2 $verbSingle no ${getNounSingleton().second}"
-        val setup7 = "${getReciprStart()} when $article $nounSingle and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}"
-        val setup8 = "${getReciprStart()} when ${getNounAmount()} $nounPlural and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}"
-        val setup9 = "if you don't want to $linkingVerb ${getBadVerb()}, it ${getModalVerb()} help if you are ${getGoodVerb().second}"
-        val setup10 = "just because it's $badAdj to $linkingVerb $goodAdj does not mean it's $goodAdj to $linkingVerb $badAdj"
-        val setup11 = "$linkingVerb like $badArticle $badAdj $nounSingle, because $nameableArticle $nameableNoun named ${getFName()} is gonna $transVerb with ${getNounAmount().replace(" of", "")} of the $goodAdj $nounPlural2 from ${getPlace()}! ${getReaction()}"
-        val setup12 = "${getStarterWord()} $adjective $nounPlural can't ${getTransitiveVerb()} ${getNounAmount()} $nounPlural2, ${getInterimWord()} $nameableArticle $nameableNoun will"
-        val setup13 = "the plan is simple: we get exactly $bs $nounPlural, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}"
-        val setup14 = "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs on a scale to $scale. ${getReaction()}"
-        val setup15 = "$setup15Adj1 $physicalNoun $verbSingle no ${getNounSingleton().second}, $setup15Adj3 $nounSingle2 $verbSingle no ${getNounSingleton().second}"
-        val setup16 = "behind every $adjective $nounSingle there is $article2 $nounSingle2 standing behind them"
-        val setup17 = getPreMadeStrings(bs)
-        val setup18 = "$nounSingle is the only thing more $adjective than $nounPlural"
-        val setup19 = "don't be a $bs inch ${getNounSingleton().second} to my $badAdj $nounSingle. or you WILL end up $badArticle $badAdj2 $nounSingle2"
-        val setup20 = "$bs? really? $bs?!?! ${getReaction()}"
-        return listOf(setup1, setup2, setup3, setup4, setup5, setup6, setup7, setup8, setup9, setup10, setup11, setup12, setup13, setup14, setup15, setup16, setup17, setup18, setup19, setup20).random()
+        return listOf(
+            "${getStarterWord()} $adjective $nounPlural $transVerb ${getNoun()}, ${getInterimWord()} $nounPlural2 $transVerb2 $setup2Adj $nounSingle",
+            "${getStarterWord()} $adjArticle $adjective $physicalNoun $verbSingle $nounMulti ${getAdverb()}, ${getInterimWord()} $nounPlural $transVerb2 $nounPlural2",
+            "$linkingVerb ${getDojective()} about ${getNounAmount()} $adjective $nounPlural",
+            "$setup2Adj $nounSingle can turn $nounPlural into ${getNounAmount()} $nounPlural2",
+            "$articleRandom $nounSingle is what $nounPlural need in order to $transVerb2 ${getNounAmount()} $nounPlural2",
+            "$nameableArticle $nameableNoun $verbSingle no ${getNounSingleton().second}, $nameableArticle2 $nameableNoun2 $verbSingle no ${getNounSingleton().second}",
+            "${getReciprStart()} when $article $nounSingle and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}",
+            "${getReciprStart()} when ${getNounAmount()} $nounPlural and $article2 $nounSingle2 ${getRecipVerb()}. ${getReaction()}",
+            "if you don't want to $linkingVerb ${getBadVerb()}, it ${getModalVerb()} help if you are ${getGoodVerb().second}",
+            "just because it's $badAdj to $linkingVerb $goodAdj does not mean it's $goodAdj to $linkingVerb $badAdj",
+            "$linkingVerb like $badArticle $badAdj $nounSingle, because $nameableArticle $nameableNoun named ${getFName()} is gonna $transVerb with ${
+                getNounAmount().replace(
+                    " of",
+                    ""
+                )
+            } of the $goodAdj $nounPlural2 from ${getPlace()}! ${getReaction()}",
+            "${getStarterWord()} $adjective $nounPlural can't ${getTransitiveVerb()} ${getNounAmount()} $nounPlural2, ${getInterimWord()} $nameableArticle $nameableNoun will",
+            "the plan is simple: we get exactly $bs $nounPlural, then we ${getTransitiveVerb()} the $nameableNoun. ${getReaction()}",
+            "$linkingVerb $adjective, $nameableArticle $nameableNoun is $bs on a scale to $scale. ${getReaction()}",
+            "$setup15Adj1 $physicalNoun $verbSingle no ${getNounSingleton().second}, $setup15Adj3 $nounSingle2 $verbSingle no ${getNounSingleton().second}",
+            "behind every $adjective $nounSingle there is $article2 $nounSingle2 standing behind them",
+            getPreMadeStrings(bs),
+            "$nounSingle is the only thing more $adjective than $nounPlural",
+            "don't be a $bs inch ${getNounSingleton().second} to my $badAdj $nounSingle. or you WILL end up $badArticle $badAdj2 $nounSingle2",
+            "$bs? really? $bs?!?! ${getReaction()}",
+            setup21()
+        ).random()
+    }
+
+    fun setup21(): String {
+        val mainNoun = getNoun()
+        val sideNoun = getNoun()
+        val (adj1Article, adj1) = getAdjective()
+        val (adj2Article, adj2) = getAdjective()
+        val action = getVerbSingle()
+        val location = getPlace()
+
+        return "During the $adj1 $mainNoun incident in ${location}, $adj2Article $adj2 $sideNoun unexpectedly tried to ${action}, causing everyone to reconsider their priorities."
     }
 
     fun getPreMadeStrings(bs: Double): String {
@@ -64,33 +87,33 @@ class WordPlay {
 
     fun getBadAdj(): Pair<String, String> {
         val wordList: List<Pair<String, String>> = listOf(
-           Pair("a", "unfriendly"),
-           Pair("a", "distant"),
-           Pair("a", "weak"),
-           Pair("a", "pathetic"),
-           Pair("a", "cringe"),
-           Pair("a", "disgusting"),
-           Pair("a", "rude"),
-           Pair("a", "awful"),
-           Pair("a", "complicated"),
-           Pair("a", "stupid"),
-           Pair("a", "dumb"),
-           Pair("a", "nasty"),
-           Pair("a", "bad"),
-           Pair("a", "dreadful"),
-           Pair("a", "pointless"),
-           Pair("a", "awkward"),
-           Pair("a", "deceitful"),
-           Pair("a", "hypocritical"),
-           Pair("a", "irritating"),
-           Pair("a", "reckless"),
-           Pair("a", "pessimistic"),
-           Pair("a", "unreliable"),
-           Pair("a", "vain"),
-           Pair("a", "spiteful"),
-           Pair("a", "mean"),
-           Pair("a", "selfish"),
-           Pair("a", "rash")
+            Pair("a", "unfriendly"),
+            Pair("a", "distant"),
+            Pair("a", "weak"),
+            Pair("a", "pathetic"),
+            Pair("a", "cringe"),
+            Pair("a", "disgusting"),
+            Pair("a", "rude"),
+            Pair("a", "awful"),
+            Pair("a", "complicated"),
+            Pair("a", "stupid"),
+            Pair("a", "dumb"),
+            Pair("a", "nasty"),
+            Pair("a", "bad"),
+            Pair("a", "dreadful"),
+            Pair("a", "pointless"),
+            Pair("a", "awkward"),
+            Pair("a", "deceitful"),
+            Pair("a", "hypocritical"),
+            Pair("a", "irritating"),
+            Pair("a", "reckless"),
+            Pair("a", "pessimistic"),
+            Pair("a", "unreliable"),
+            Pair("a", "vain"),
+            Pair("a", "spiteful"),
+            Pair("a", "mean"),
+            Pair("a", "selfish"),
+            Pair("a", "rash")
         )
         return wordList.random()
     }
@@ -693,78 +716,78 @@ class WordPlay {
 
     fun getAdjective(): Pair<String, String> {
         val wordList: List<Pair<String, String>> = listOf(
-           Pair("an", "attractive"),
-           Pair("a", "bald"),
-           Pair("a", "beautiful"),
-           Pair("a", "gay"),
-           Pair("an", "inbred"),
-           Pair("a", "chubby"),
-           Pair("a", "clean"),
-           Pair("a", "complex"),
-           Pair("a", "dazzling"),
-           Pair("a", "drab"),
-           Pair("an", "elegant"),
-           Pair("a", "fancy"),
-           Pair("a", "fit"),
-           Pair("a", "sussy"),
-           Pair("a", "flabby"),
-           Pair("a", "glamorous"),
-           Pair("a", "gorgeous"),
-           Pair("a", "handsome"),
-           Pair("an", "unlucky"),
-           Pair("a", "homeless"),
-           Pair("a", "long"),
-           Pair("a", "magnificent"),
-           Pair("a", "muscular"),
-           Pair("a", "plain"),
-           Pair("a", "plump"),
-           Pair("a", "quaint"),
-           Pair("a", "scruffy"),
-           Pair("a", "shapely"),
-           Pair("a", "resourceful"),
-           Pair("a", "short"),
-           Pair("a", "skinny"),
-           Pair("a", "stocky"),
-           Pair("an", "ugly"),
-           Pair("an", "unkempt"),
-           Pair("an", "unsightly"),
-           Pair("an", "ashy"),
-           Pair("an", "icy"),
-           Pair("a", "mango-colored"),
-           Pair("a", "fish-textured"),
-           Pair("a", "white"),
-           Pair("an", "alive"),
-           Pair("a", "better"),
-           Pair("a", "careful"),
-           Pair("a", "clever"),
-           Pair("a", "dead"),
-           Pair("an", "easy"),
-           Pair("a", "famous"),
-           Pair("a", "gifted"),
-           Pair("a", "hallowed"),
-           Pair("a", "helpful"),
-           Pair("an", "important"),
-           Pair("an", "inexpensive"),
-           Pair("a", "mealy"),
-           Pair("a", "mushy"),
-           Pair("an", "odd"),
-           Pair("a", "poor"),
-           Pair("a", "powerful"),
-           Pair("a", "rich"),
-           Pair("a", "shy"),
-           Pair("a", "tender"),
-           Pair("an", "unimportant"),
-           Pair("an", "uninterested"),
-           Pair("a", "vast"),
-           Pair("a", "wrong"),
-           Pair("a", "radiant"),
-           Pair("a", "ragged"),
-           Pair("a", "fractured"),
-           Pair("a", "brilliant"),
-           Pair("a", "greasy"),
-           Pair("an", "ominous"),
-           Pair("a", "nebulous"),
-           Pair("a", "salty")
+            Pair("an", "attractive"),
+            Pair("a", "bald"),
+            Pair("a", "beautiful"),
+            Pair("a", "gay"),
+            Pair("an", "inbred"),
+            Pair("a", "chubby"),
+            Pair("a", "clean"),
+            Pair("a", "complex"),
+            Pair("a", "dazzling"),
+            Pair("a", "drab"),
+            Pair("an", "elegant"),
+            Pair("a", "fancy"),
+            Pair("a", "fit"),
+            Pair("a", "sussy"),
+            Pair("a", "flabby"),
+            Pair("a", "glamorous"),
+            Pair("a", "gorgeous"),
+            Pair("a", "handsome"),
+            Pair("an", "unlucky"),
+            Pair("a", "homeless"),
+            Pair("a", "long"),
+            Pair("a", "magnificent"),
+            Pair("a", "muscular"),
+            Pair("a", "plain"),
+            Pair("a", "plump"),
+            Pair("a", "quaint"),
+            Pair("a", "scruffy"),
+            Pair("a", "shapely"),
+            Pair("a", "resourceful"),
+            Pair("a", "short"),
+            Pair("a", "skinny"),
+            Pair("a", "stocky"),
+            Pair("an", "ugly"),
+            Pair("an", "unkempt"),
+            Pair("an", "unsightly"),
+            Pair("an", "ashy"),
+            Pair("an", "icy"),
+            Pair("a", "mango-colored"),
+            Pair("a", "fish-textured"),
+            Pair("a", "white"),
+            Pair("an", "alive"),
+            Pair("a", "better"),
+            Pair("a", "careful"),
+            Pair("a", "clever"),
+            Pair("a", "dead"),
+            Pair("an", "easy"),
+            Pair("a", "famous"),
+            Pair("a", "gifted"),
+            Pair("a", "hallowed"),
+            Pair("a", "helpful"),
+            Pair("an", "important"),
+            Pair("an", "inexpensive"),
+            Pair("a", "mealy"),
+            Pair("a", "mushy"),
+            Pair("an", "odd"),
+            Pair("a", "poor"),
+            Pair("a", "powerful"),
+            Pair("a", "rich"),
+            Pair("a", "shy"),
+            Pair("a", "tender"),
+            Pair("an", "unimportant"),
+            Pair("an", "uninterested"),
+            Pair("a", "vast"),
+            Pair("a", "wrong"),
+            Pair("a", "radiant"),
+            Pair("a", "ragged"),
+            Pair("a", "fractured"),
+            Pair("a", "brilliant"),
+            Pair("a", "greasy"),
+            Pair("an", "ominous"),
+            Pair("a", "nebulous"),
+            Pair("a", "salty")
         )
         return wordList.random()
     }
