@@ -389,11 +389,8 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
 
     fun updateFunText(forced: String? = null) {
         val actualBG = kotlin.math.round(iobCobCalculator.ads.actualBg()?.valueToUnits(GlucoseUnit.MMOL) ?: 0.0)
-        if (forced != null) {
-            binding.apsReasonText.text = "[$actualBG] $forced"
-        } else {
-            binding.apsFunText.text = wordPlay.createSentence(actualBG)
-        }
+        binding.apsReasonText.text = if (forced != null) "[$actualBG] $forced" else wordPlay.createSentence(actualBG)
+
     }
 
     @Synchronized
@@ -485,7 +482,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
                     })
                 }
 
-                R.id.aps_fun_text        -> {
+                R.id.aps_reason_text     -> {
                     updateFunText()
                 }
             }
