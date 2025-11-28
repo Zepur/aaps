@@ -41,7 +41,7 @@ object BackgroundProvider {
             ContextCompat.getColor(context, app.aaps.core.ui.R.color.gradient_mid_light)
         )
 
-        val positions = floatArrayOf(0.06f, 0.38f, 0.74f, 0.9f)
+        val positions = floatArrayOf(0.0f, 0.38f, 0.74f, 0.97f)
 
         return GradientDrawable().apply {
             orientation = GradientDrawable.Orientation.TOP_BOTTOM

@@ -114,13 +114,15 @@ class DetermineBasalSMB @Inject constructor(
 
         //var maxSafeBasal = Math.min(profile.max_basal, 3 * profile.max_daily_basal, 4 * profile.current_basal);
 
-        val maxSafeBasal = getMaxSafeBasal(profile)
+        val maxSafeBasal = profile.max_basal
         var rate = _rate
 
         // experimental. 78 == 4.33
         val convertedBG = convert_bg(currentBG)
         if (currentBG < 78 && rate != 0.0) {
             val reasonString = "BG too low for correction, ignoring $rate at bg $convertedBG"
+            rT.rate = 0.0
+            rT.duration = 10
             reason(rT,reasonString)
             return rT
         }
@@ -1133,7 +1135,7 @@ class DetermineBasalSMB @Inject constructor(
 
             }
 
-            val maxSafeBasal = getMaxSafeBasal(profile)
+            val maxSafeBasal = profile.max_basal
 
             if (rate > maxSafeBasal) {
                 rT.reason.append("adj. req. rate: ${round(rate, 2)} to maxSafeBasal: ${maxSafeBasal.withoutZeros()}, ")

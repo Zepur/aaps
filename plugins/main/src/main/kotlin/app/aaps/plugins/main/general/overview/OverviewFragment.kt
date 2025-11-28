@@ -68,6 +68,7 @@ import app.aaps.core.interfaces.rx.events.EventPreferenceChange
 import app.aaps.core.interfaces.rx.events.EventPumpStatusChanged
 import app.aaps.core.interfaces.rx.events.EventRefreshOverview
 import app.aaps.core.interfaces.rx.events.EventScale
+import app.aaps.core.interfaces.rx.events.EventSpecialApsReason
 import app.aaps.core.interfaces.rx.events.EventTempBasalChange
 import app.aaps.core.interfaces.rx.events.EventTempTargetChange
 import app.aaps.core.interfaces.rx.events.EventUpdateOverviewCalcProgress
@@ -176,6 +177,8 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
     private var lastUserAction = ""
 
     private var _binding: OverviewFragmentBinding? = null
+
+    private val wordPlay by lazy { WordPlay() }
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -350,7 +353,10 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             .toObservable(EventTempBasalChange::class.java)
             .observeOn(aapsSchedulers.io)
             .subscribe({ updateTemporaryBasal() }, fabricPrivacy::logException)
-
+        disposable += activePlugin.activeOverview.overviewBus
+            .toObservable(EventSpecialApsReason::class.java)
+            .observeOn(aapsSchedulers.main)
+            .subscribe({ event -> updateFunText(event.reason) }, fabricPrivacy::logException)
         refreshLoop = Runnable {
             refreshAll()
             handler.postDelayed(refreshLoop, 60 * 1000L)
@@ -381,10 +387,13 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
         updateTemporaryTarget()
     }
 
-    fun updateFunText() {
+    fun updateFunText(forced: String? = null) {
         val actualBG = kotlin.math.round(iobCobCalculator.ads.actualBg()?.valueToUnits(GlucoseUnit.MMOL) ?: 0.0)
-        val wp = WordPlay()
-        binding.apsReasonText.text = wp.createSentence(actualBG)
+        if (forced != null) {
+            binding.apsReasonText.text = "[$actualBG] $forced"
+        } else {
+            binding.apsFunText.text = wordPlay.createSentence(actualBG)
+        }
     }
 
     @Synchronized
@@ -476,7 +485,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
                     })
                 }
 
-                R.id.aps_reason_text     -> {
+                R.id.aps_fun_text        -> {
                     updateFunText()
                 }
             }
