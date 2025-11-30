@@ -201,14 +201,14 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
         val screenHeight = wm.bounds.height()
         smallWidth = screenWidth <= Constants.SMALL_WIDTH
         smallHeight = screenHeight <= Constants.SMALL_HEIGHT
-        val landscape = screenHeight < screenWidth
+        val landscape = false
+        // screenHeight < screenWidth
 
         if (config.AAPSCLIENT1)
             binding.nsclientCard.setBackgroundColor(Color.argb(80, 0xE8, 0xC5, 0x0C))
         if (config.AAPSCLIENT2)
             binding.nsclientCard.setBackgroundColor(Color.argb(80, 0x0F, 0xBB, 0xE0))
 
-        binding.infoLayout.timeLayout.visibility = View.GONE
         skinProvider.activeSkin().preProcessLandscapeOverviewLayout(binding, landscape, rh.gb(app.aaps.core.ui.R.bool.isTablet), smallHeight)
         binding.nsclientCard.visibility = config.AAPSCLIENT.toVisibility()
 
@@ -697,7 +697,6 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             _binding ?: return@runOnUiThread
             if (config.APS && pump.pumpDescription.isTempBasalCapable) {
                 binding.infoLayout.apsMode.visibility = View.VISIBLE
-                binding.infoLayout.timeLayout.visibility = View.GONE
                 when {
                     (loop as PluginBase).isEnabled() && loop.isSuperBolus                       -> {
                         binding.infoLayout.apsMode.setImageResource(R.drawable.ic_loop_superbolus)
@@ -763,7 +762,6 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
                 //nsclient
                 binding.infoLayout.apsMode.visibility = View.GONE
                 binding.infoLayout.apsModeText.visibility = View.GONE
-                binding.infoLayout.timeLayout.visibility = View.GONE
             }
 
             // pump status from ns
@@ -847,7 +845,6 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
 
         val lastBgColor = if (isWidget) lastBgColorWidget(context) else lastBgData.lastBgColor(context)
         val isActualBg = lastBgData.isActualBg()
-        val glucoseStatus = glucoseStatusProvider.glucoseStatusData
         val trendDescription = trendCalculator.getTrendDescription(iobCobCalculator.ads)
         val trendArrow = trendCalculator.getTrendArrow(iobCobCalculator.ads)
         val lastBgDescription = lastBgData.lastBgDescription()
@@ -860,18 +857,6 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             binding.infoLayout.arrow.setColorFilter(lastBgColor)
             binding.infoLayout.arrow.contentDescription = lastBgDescription + " " + rh.gs(app.aaps.core.ui.R.string.and) + " " + trendDescription
 
-            if (glucoseStatus != null) {
-                binding.infoLayout.deltaLarge.text = profileUtil.fromMgdlToSignedStringInUnits(glucoseStatus.delta)
-                binding.infoLayout.deltaLarge.setTextColor(lastBgColor)
-                binding.infoLayout.delta.text = profileUtil.fromMgdlToSignedStringInUnits(glucoseStatus.delta)
-                binding.infoLayout.avgDelta.text = profileUtil.fromMgdlToSignedStringInUnits(glucoseStatus.shortAvgDelta)
-                binding.infoLayout.longAvgDelta.text = profileUtil.fromMgdlToSignedStringInUnits(glucoseStatus.longAvgDelta)
-            } else {
-                binding.infoLayout.deltaLarge.text = ""
-                binding.infoLayout.delta.text = "Δ " + rh.gs(app.aaps.core.ui.R.string.value_unavailable_short)
-                binding.infoLayout.avgDelta.text = ""
-                binding.infoLayout.longAvgDelta.text = ""
-            }
             // strike through if BG is old
             binding.infoLayout.bg.paintFlags =
                 if (!isActualBg) binding.infoLayout.bg.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
@@ -879,10 +864,6 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
 
             val outDate = (if (!isActualBg) rh.gs(R.string.a11y_bg_outdated) else "")
             binding.infoLayout.bg.contentDescription = rh.gs(R.string.a11y_blood_glucose) + " " + binding.infoLayout.bg.text.toString() + " " + lastBgDescription + " " + outDate
-
-            binding.infoLayout.timeAgo.text = dateUtil.minAgo(rh, lastBg?.timestamp)
-            binding.infoLayout.timeAgo.contentDescription = dateUtil.minAgoLong(rh, lastBg?.timestamp)
-            binding.infoLayout.timeAgoShort.text = "(" + dateUtil.minAgoShort(lastBg?.timestamp) + ")"
 
             val qualityIcon = bgQualityCheck.icon()
             if (qualityIcon != 0) {
@@ -895,7 +876,6 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             } else {
                 binding.infoLayout.bgQuality.visibility = View.GONE
             }
-            binding.infoLayout.simpleMode.visibility = preferences.simpleMode.toVisibility()
         }
     }
 
@@ -923,28 +903,28 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
     }
 
     private fun updateTemporaryBasal() {
+        val temporaryBasalText = overviewData.temporaryBasalText()
+        val temporaryBasalColor = overviewData.temporaryBasalColor(context)
+        val temporaryBasalIcon = overviewData.temporaryBasalIcon()
+        val temporaryBasalDialogText = overviewData.temporaryBasalDialogText()
         runOnUiThread {
             _binding ?: return@runOnUiThread
+            binding.infoLayout.baseBasal.text = temporaryBasalText
+            binding.infoLayout.baseBasal.setTextColor(temporaryBasalColor)
+            binding.infoLayout.baseBasalIcon.setImageResource(temporaryBasalIcon)
+            binding.infoLayout.basalLayout.setOnClickListener { activity?.let { OKDialog.show(it, rh.gs(app.aaps.core.ui.R.string.basal), temporaryBasalDialogText) } }
         }
     }
 
     private fun updateExtendedBolus() {
-        val pump = activePlugin.activePump
-        val extendedBolus = persistenceLayer.getExtendedBolusActiveAt(dateUtil.now())
-        val extendedBolusText = overviewData.extendedBolusText()
-        val extendedBolusDialogText = overviewData.extendedBolusDialogText()
         runOnUiThread {
             _binding ?: return@runOnUiThread
-            binding.infoLayout.extendedBolus.text = extendedBolusText
-            binding.infoLayout.extendedLayout.setOnClickListener { activity?.let { OKDialog.show(it, rh.gs(app.aaps.core.ui.R.string.extended_bolus), extendedBolusDialogText) } }
-            binding.infoLayout.extendedLayout.visibility = (extendedBolus != null && !pump.isFakingTempsByExtendedBoluses).toVisibility()
         }
     }
 
     private fun updateTime() {
         _binding ?: return
         binding.graphsLayout.scaleButton.text = overviewMenus.scaleString(overviewData.rangeToDisplay)
-        binding.infoLayout.time.text = dateUtil.timeString(dateUtil.now())
         // Status lights
         val pump = activePlugin.activePump
         val isPatchPump = pump.pumpDescription.isPatchPump
@@ -1172,31 +1152,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
         _binding ?: return
         val lastAutosensData = iobCobCalculator.ads.getLastAutosensData("Overview", aapsLogger, dateUtil)
         val lastAutosensRatio = lastAutosensData?.let { it.autosensResult.ratio * 100 }
-        if (config.AAPSCLIENT && sp.getBoolean(app.aaps.core.utils.R.string.key_used_autosens_on_main_phone, false) ||
-            !config.AAPSCLIENT && constraintChecker.isAutosensModeEnabled().value()
-        ) {
-            binding.infoLayout.sensitivityIcon.setImageResource(
-                lastAutosensRatio?.let {
-                    when {
-                        it > 100.0 -> app.aaps.core.objects.R.drawable.ic_as_above
-                        it < 100.0 -> app.aaps.core.objects.R.drawable.ic_as_below
-                        else       -> app.aaps.core.objects.R.drawable.ic_swap_vert_black_48dp_green
-                    }
-                }
-                    ?: app.aaps.core.objects.R.drawable.ic_swap_vert_black_48dp_green
-            )
-        } else {
-            binding.infoLayout.sensitivityIcon.setImageResource(
-                lastAutosensRatio?.let {
-                    when {
-                        it > 100.0 -> app.aaps.core.objects.R.drawable.ic_x_as_above
-                        it < 100.0 -> app.aaps.core.objects.R.drawable.ic_x_as_below
-                        else       -> app.aaps.core.objects.R.drawable.ic_x_swap_vert
-                    }
-                }
-                    ?: app.aaps.core.objects.R.drawable.ic_x_swap_vert
-            )
-        }
+
         // Show variable sensitivity
         val profile = profileFunction.getProfile()
         val request = loop.lastRun?.request
@@ -1227,9 +1183,6 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
                 )
             )
 
-            binding.infoLayout.sensitivity.text = overViewText.joinToString("\n")
-            binding.infoLayout.sensitivity.visibility = View.VISIBLE
-            binding.infoLayout.variableSensitivity.visibility = View.GONE
             if (ratioUsed != 1.0 && ratioUsed != lastAutosensData?.autosensResult?.ratio)
                 okDialogText.add(rh.gs(app.aaps.core.ui.R.string.algorithm_long, ratioUsed * 100))
             okDialogText.add(rh.gs(app.aaps.core.ui.R.string.isf_for_carbs, profileUtil.fromMgdlToUnits(isfForCarbs ?: 0.0, profileFunction.getUnits())))
@@ -1239,15 +1192,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
                     okDialogText.add(it)
                 }
             }
-            binding.infoLayout.asLayout.setOnClickListener { activity?.let { OKDialog.show(it, rh.gs(app.aaps.core.ui.R.string.sensitivity), okDialogText.joinToString("\n")) } }
 
-        } else {
-            binding.infoLayout.sensitivity.text =
-                lastAutosensData?.let {
-                    rh.gs(app.aaps.core.ui.R.string.autosens_short, it.autosensResult.ratio * 100)
-                } ?: ""
-            binding.infoLayout.variableSensitivity.visibility = View.GONE
-            binding.infoLayout.sensitivity.visibility = View.VISIBLE
         }
     }
 

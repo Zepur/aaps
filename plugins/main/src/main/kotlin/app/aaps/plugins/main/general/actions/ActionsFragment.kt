@@ -92,7 +92,8 @@ class ActionsFragment : DaggerFragment() {
 
         val screenWidth = activity?.window?.decorView?.width ?: 0
         val screenHeight = activity?.window?.decorView?.height ?: 0
-        val isLandscape = screenHeight < screenWidth
+        val isLandscape = false
+        //screenHeight < screenWidth
         skinProvider.activeSkin().preProcessLandscapeActionsLayout(isLandscape, binding)
 
         binding.profileSwitch.setOnClickListener {
