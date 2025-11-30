@@ -117,7 +117,7 @@
 
     <!--    Treatment-->
     <!-- <color name="tempbasal">#C803A9F4</color> -->
-    <color name="tempbasal">@color/gradient_mid_light</color>
+    <color name="tempbasal">@color/gradient_light</color>
     <color name="list_delimiter">#505050</color>
     <!-- <color name="basal">#00ffff</color> -->
     <color name="basal">#FF004D</color>

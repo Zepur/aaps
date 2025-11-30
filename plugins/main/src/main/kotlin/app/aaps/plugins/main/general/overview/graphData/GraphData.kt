@@ -3,6 +3,7 @@ package app.aaps.plugins.main.general.overview.graphData
 import android.content.Context
 import android.graphics.DashPathEffect
 import android.graphics.Paint
+import android.widget.TextView
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.graph.data.AreaGraphSeries
 import app.aaps.core.graph.data.BarGraphSeries
@@ -72,7 +73,10 @@ import kotlin.math.max
         }
     }
 
-    fun addInRangeArea(fromTime: Long, toTime: Long, lowLine: Double, highLine: Double) {
+    fun addInRangeArea(fromTime: Long, toTime: Long, lowLine: Double, highLine: Double, textView: TextView?) {
+        val format = if (units == GlucoseUnit.MGDL) java.text.DecimalFormat("0") else java.text.DecimalFormat("0.0")
+        val rangeText = "${format.format(lowLine)} - ${format.format(highLine)}"
+        textView?.text = rangeText
         val inRangeAreaDataPoints = arrayOf(
             DoubleDataPoint(fromTime.toDouble(), lowLine, highLine),
             DoubleDataPoint(toTime.toDouble(), lowLine, highLine)

@@ -1046,10 +1046,12 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
         val graphData = GraphData(injector, binding.graphsLayout.bgGraph, overviewData)
         val menuChartSettings = overviewMenus.setting
         if (menuChartSettings.isEmpty()) return
+        val funText = _binding?.apsReasonText
         graphData.addInRangeArea(
             overviewData.fromTime, overviewData.endTime,
             preferences.get(UnitDoubleKey.OverviewLowMark),
-            preferences.get(UnitDoubleKey.OverviewHighMark)
+            preferences.get(UnitDoubleKey.OverviewHighMark),
+            funText
         )
         graphData.addBgReadings(menuChartSettings[0][OverviewMenus.CharType.PRE.ordinal], context)
         graphData.addBucketedData()
