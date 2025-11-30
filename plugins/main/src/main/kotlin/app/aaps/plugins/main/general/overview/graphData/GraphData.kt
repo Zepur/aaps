@@ -74,12 +74,15 @@ import kotlin.math.max
     }
 
     fun addInRangeArea(fromTime: Long, toTime: Long, lowLine: Double, highLine: Double, textView: TextView?) {
+        val fixedLowLine = profileFunction.getProfile()?.getTargetLowMgdl() ?: lowLine
+        val fixedHighLine = profileFunction.getProfile()?.getTargetHighMgdl() ?: highLine
+
         val format = if (units == GlucoseUnit.MGDL) java.text.DecimalFormat("0") else java.text.DecimalFormat("0.0")
-        val rangeText = "${format.format(lowLine)} - ${format.format(highLine)}"
+        val rangeText = "${format.format(fixedLowLine)} - ${format.format(fixedHighLine)}"
         textView?.text = rangeText
         val inRangeAreaDataPoints = arrayOf(
-            DoubleDataPoint(fromTime.toDouble(), lowLine, highLine),
-            DoubleDataPoint(toTime.toDouble(), lowLine, highLine)
+            DoubleDataPoint(fromTime.toDouble(), fixedLowLine, fixedHighLine),
+            DoubleDataPoint(toTime.toDouble(), fixedLowLine, fixedHighLine)
         )
         addSeries(AreaGraphSeries(inRangeAreaDataPoints).also {
             it.color = 0
