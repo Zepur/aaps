@@ -309,8 +309,7 @@ class HistoryBrowseActivity : TranslatedDaggerAppCompatActivity() {
         graphData.addInRangeArea(
             historyBrowserData.overviewData.fromTime, historyBrowserData.overviewData.endTime,
             preferences.get(UnitDoubleKey.OverviewLowMark),
-            preferences.get(UnitDoubleKey.OverviewHighMark),
-            null
+            preferences.get(UnitDoubleKey.OverviewHighMark)
         )
         graphData.addBgReadings(menuChartSettings[0][OverviewMenus.CharType.PRE.ordinal], context)
         graphData.addBucketedData()
