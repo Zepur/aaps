@@ -73,9 +73,12 @@ import kotlin.math.max
         }
     }
 
+    fun convertToMmol(value: Double? = 1.0): Double? =
+        value?.times(GlucoseUnit.MGDL_TO_MMOLL)
+
     fun addInRangeArea(fromTime: Long, toTime: Long, lowLine: Double, highLine: Double, textView: TextView?) {
-        val fixedLowLine = profileFunction.getProfile()?.getTargetLowMgdl() ?: lowLine
-        val fixedHighLine = profileFunction.getProfile()?.getTargetHighMgdl() ?: highLine
+        val fixedLowLine = convertToMmol(profileFunction.getProfile()?.getTargetLowMgdl()) ?: lowLine
+        val fixedHighLine = convertToMmol(profileFunction.getProfile()?.getTargetHighMgdl()) ?: highLine
 
         val format = if (units == GlucoseUnit.MGDL) java.text.DecimalFormat("0") else java.text.DecimalFormat("0.0")
         val rangeText = "${format.format(fixedLowLine)} - ${format.format(fixedHighLine)}"
