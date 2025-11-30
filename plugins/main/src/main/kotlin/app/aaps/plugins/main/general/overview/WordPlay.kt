@@ -56,7 +56,7 @@ class WordPlay {
             "don't be a $bs inch ${getNounSingleton().second} to my $badAdj $nounSingle. or you WILL end up $badArticle $badAdj2 $nounSingle2",
             "$bs? really? $bs?!?! ${getReaction()}",
             setup21(),
-            "I saw $goodAdjArticle $goodAdj $nounPlural $transVerb $articleRandom $nounSingle, but they were just trying to $linkingVerb $badAdj. ${getReaction()}",
+            "I saw $goodAdj $nounPlural $transVerb $articleRandom $nounSingle, but they were just trying to $linkingVerb $badAdj. ${getReaction()}",
             "Apparently, ${getNounAmount()} $nounPlural can't $transVerb a $physicalNoun without first ${getAction()}",
             "We watched as ${getNounAmount()} $nounPlural tried to $transVerb $articleRandom $physicalNoun, ${getConsequence()}"
         ).random()
