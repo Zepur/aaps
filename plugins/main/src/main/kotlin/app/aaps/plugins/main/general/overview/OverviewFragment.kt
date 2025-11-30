@@ -356,6 +356,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
         disposable += activePlugin.activeOverview.overviewBus
             .toObservable(EventSpecialApsReason::class.java)
             .observeOn(aapsSchedulers.main)
+            .filter { it.reason.contains("BG too low") }
             .subscribe({ event -> updateFunText(event.reason) }, fabricPrivacy::logException)
         refreshLoop = Runnable {
             refreshAll()
