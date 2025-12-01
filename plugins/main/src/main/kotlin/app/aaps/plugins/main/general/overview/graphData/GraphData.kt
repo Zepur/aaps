@@ -73,12 +73,9 @@ import kotlin.math.max
         }
     }
 
-    fun convertToMmol(value: Double? = 1.0): Double? =
-        value?.times(GlucoseUnit.MGDL_TO_MMOLL)
-
     fun addInRangeArea(fromTime: Long, toTime: Long, lowLine: Double, highLine: Double) {
-        val fixedLowLine = convertToMmol(profileFunction.getProfile()?.getTargetLowMgdl()) ?: lowLine
-        val fixedHighLine = convertToMmol(profileFunction.getProfile()?.getTargetHighMgdl()) ?: highLine
+        val fixedLowLine = profileFunction.getProfile()?.getTargetLowAsMMOL() ?: lowLine
+        val fixedHighLine = profileFunction.getProfile()?.getTargetHighAsMMOL() ?: highLine
 
         val inRangeAreaDataPoints = arrayOf(
             DoubleDataPoint(fromTime.toDouble(), fixedLowLine, fixedHighLine),

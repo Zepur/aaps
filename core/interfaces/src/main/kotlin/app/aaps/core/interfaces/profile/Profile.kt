@@ -85,8 +85,10 @@ interface Profile {
      */
     fun getTargetMgdl(): Double
     fun getTargetLowMgdl(): Double
+    fun getTargetLowAsMMOL(): Double
     fun getTargetLowMgdl(timestamp: Long): Double
     fun getTargetHighMgdl(): Double
+    fun getTargetHighAsMMOL(): Double
     fun getTargetHighMgdl(timestamp: Long): Double
 
     /**

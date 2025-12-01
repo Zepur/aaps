@@ -34,8 +34,8 @@ class InMemoryGlucoseValueDataPoint(
     @ColorInt
     override fun color(context: Context?): Int {
         val units = profileFunction.getUnits()
-        val lowLine = preferences.get(UnitDoubleKey.OverviewLowMark)
-        val highLine = preferences.get(UnitDoubleKey.OverviewHighMark)
+        val lowLine = profileFunction.getProfile()?.getTargetLowAsMMOL() ?: preferences.get(UnitDoubleKey.OverviewLowMark)
+        val highLine = profileFunction.getProfile()?.getTargetHighAsMMOL() ?: preferences.get(UnitDoubleKey.OverviewHighMark)
         val color = when {
             valueToUnits(units) < lowLine  -> rh.gac(context, app.aaps.core.ui.R.attr.bgLow)
             valueToUnits(units) > highLine -> rh.gac(context, app.aaps.core.ui.R.attr.highColor)
