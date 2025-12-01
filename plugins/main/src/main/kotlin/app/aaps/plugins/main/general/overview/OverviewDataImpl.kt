@@ -164,7 +164,7 @@ class OverviewDataImpl @Inject constructor(
     @AttrRes override fun temporaryBasalColor(context: Context?): Int =
         processedTbrEbData.getTempBasalIncludingConvertedExtended(dateUtil.now())?.let {
             rh.gac(context, app.aaps.core.ui.R.attr.basalTextColorHigh)
-        } ?: rh.gac(context, app.aaps.core.ui.R.attr.basalTextColorNormal)
+        } ?: rh.gac(context, app.aaps.core.ui.R.attr.basalGraphOutlineColor)
 
     /*
      * EXTENDED BOLUS

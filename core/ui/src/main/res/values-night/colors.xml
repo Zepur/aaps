@@ -133,8 +133,9 @@
     <color name="inRangeAlpha">#B452B2AC</color>
     <color name="inRange2Alpha">#B4C3DFDD</color>
     <color name="inRange">#0080FF</color>
-    <color name="low">#FF4994</color>
-    <color name="high">#FFBEBE</color>
+<!--    <color name="low">#FF4994</color>-->
+    <color name="low">#C2FCF3</color>
+    <color name="high">@color/accent</color>
     <!---BG WIDGET color-->
     <color name="bgLowWidget">@color/low</color>
     <color name="highColorWidget">@color/high</color>

@@ -176,7 +176,7 @@
         <item name="iobColor">@color/iob</item>
         <!-- Basal -->
         <item name="basalGraphOutlineColor">@color/coldBlueWhite</item>
-        <item name="basalTextColorHigh">@color/high</item>
+        <item name="basalTextColorHigh">@color/accent</item>
         <item name="basalTextColorNormal">@color/gradient_light</item>
         <item name="basalTextColorLow">@color/low</item>
         <item name="tempBasalGraphColor">@color/inRangeAlpha</item>

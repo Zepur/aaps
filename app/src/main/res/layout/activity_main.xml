@@ -27,7 +27,7 @@
             android:textAlignment="center"
             android:textAppearance="@style/TextAppearance.AppCompat.Display1"
             android:fontFamily="@font/khand_variable"
-            android:textSize="36sp"
+            android:textSize="44sp"
             android:textColor="@color/coldBlueWhite" />
 
         <ImageView

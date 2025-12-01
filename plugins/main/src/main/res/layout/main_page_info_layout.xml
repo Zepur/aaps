@@ -51,7 +51,7 @@
 
                 <TextView
                     android:id="@+id/iob"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:textAppearance="@style/TextMedium"
@@ -86,7 +86,7 @@
 
                 <TextView
                     android:id="@+id/insulin_remaining_in_pod_text"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:paddingTop="3dp"
