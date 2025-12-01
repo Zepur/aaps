@@ -4,6 +4,7 @@
     android:id="@+id/widget_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:baselineAligned="false"
     android:orientation="horizontal"
     android:background="@color/transparent"
     android:theme="@style/AppTheme.Launcher.AppWidgetContainer">
@@ -247,6 +248,12 @@
             tools:ignore="HardcodedText"
             tools:text="00.0" />
 
+        <ImageView
+            android:id="@+id/bg_img"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/bg_as_img" />
+
         <LinearLayout
             android:id="@+id/arrows_layout"
             android:layout_width="wrap_content"
@@ -283,7 +290,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_weight="1"
             android:gravity="end|center_vertical"
             android:visibility="gone"
             android:orientation="vertical">

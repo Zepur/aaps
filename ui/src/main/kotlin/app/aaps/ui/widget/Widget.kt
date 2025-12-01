@@ -6,8 +6,11 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.Resources
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Rect
 import android.os.Handler
 import android.os.HandlerThread
 import android.view.View
@@ -36,7 +39,6 @@ import app.aaps.core.interfaces.utils.DateUtil
 import app.aaps.core.interfaces.utils.DecimalFormatter
 import app.aaps.core.interfaces.utils.TrendCalculator
 import app.aaps.core.objects.extensions.directionToIcon
-import app.aaps.core.objects.extensions.displayText
 import app.aaps.core.objects.extensions.round
 import app.aaps.core.objects.profile.ProfileSealed
 import app.aaps.core.ui.extensions.toVisibility
@@ -46,6 +48,7 @@ import dagger.android.HasAndroidInjector
 import java.util.Locale
 import javax.inject.Inject
 import kotlin.math.abs
+import androidx.core.graphics.createBitmap
 
 /**
  * Implementation of App Widget functionality.
@@ -143,6 +146,50 @@ class Widget : AppWidgetProvider() {
         }
     }
 
+    private fun displayBg(views: RemoteViews, bg: Double) {
+        val typeface = Resources.getSystem().getFont(R.font.khand_variable)
+
+        // Use the profileUtil to format the BG value consistently with the rest of the app
+        val text = profileUtil.fromMgdlToStringInUnits(bg)
+
+        val paint = Paint().apply {
+            this.typeface = typeface
+            this.textSize = 162f // The size you want
+            this.color = Color.WHITE // This should probably be a theme attribute for flexibility
+            this.isAntiAlias = true
+        }
+
+        // 1. Create a Rect to hold the text's dimensions
+        val bounds = Rect()
+
+        // 2. Measure the text using the paint object
+        paint.getTextBounds(text, 0, text.length, bounds)
+
+        // 3. Use the measured bounds for the bitmap's dimensions
+        val width = bounds.width()
+        val height = bounds.height()
+
+        // 4. Calculate the correct coordinates for drawing the text.
+        // This positions the text at the top-left of the bitmap.
+        val x = -bounds.left.toFloat()
+        val y = -bounds.top.toFloat()
+
+        // Avoid creating a 0x0 bitmap, which would cause a crash
+        if (width <= 0 || height <= 0) return
+
+        // Create a bitmap and draw the text onto it
+        val bitmap = createBitmap(width, height)
+        val canvas = Canvas(bitmap)
+        canvas.drawText(text, x, y, paint)
+
+        // Set the generated bitmap on an ImageView in your widget
+        views.setImageViewBitmap(R.id.bg_img, bitmap)
+
+        // Hide the original TextView and show the new ImageView
+        views.setViewVisibility(R.id.bg, View.GONE)
+        views.setViewVisibility(R.id.bg_img, View.VISIBLE)
+    }
+
     private fun updateBg(views: RemoteViews) {
         views.setTextViewText(
             R.id.bg,
@@ -183,12 +230,14 @@ class Widget : AppWidgetProvider() {
 
         views.setTextViewText(R.id.time_ago, dateUtil.minAgo(rh, lastBgData.lastBg()?.timestamp))
         //views.setTextViewText(R.id.time_ago_short, "(" + dateUtil.minAgoShort(overviewData.lastBg?.timestamp) + ")")
+
+        displayBg(views, lastBgData.lastBg()?.value ?: 0.0)
     }
 
     private fun updateTemporaryBasal(views: RemoteViews) {
         views.setTextViewText(R.id.base_basal, overviewData.temporaryBasalText())
         views.setTextColor(R.id.base_basal, processedTbrEbData.getTempBasalIncludingConvertedExtended(dateUtil.now())?.let { rh.gc(app.aaps.core.ui.R.color.widget_basal) }
-            ?: rh.gc(app.aaps.core.ui.R.color.white))
+            ?: rh.gc(app.aaps.core.ui.R.color.coldBlueWhite))
         views.setImageViewResource(R.id.base_basal_icon, overviewData.temporaryBasalIcon())
     }
 
@@ -288,7 +337,7 @@ class Widget : AppWidgetProvider() {
                     when {
                         it > 100.0 -> app.aaps.core.objects.R.drawable.ic_as_above
                         it < 100.0 -> app.aaps.core.objects.R.drawable.ic_as_below
-                        else     -> app.aaps.core.objects.R.drawable.ic_swap_vert_black_48dp_green
+                        else       -> app.aaps.core.objects.R.drawable.ic_swap_vert_black_48dp_green
                     }
                 }
                     ?: app.aaps.core.objects.R.drawable.ic_swap_vert_black_48dp_green
@@ -300,7 +349,7 @@ class Widget : AppWidgetProvider() {
                     when {
                         it > 100.0 -> app.aaps.core.objects.R.drawable.ic_x_as_above
                         it < 100.0 -> app.aaps.core.objects.R.drawable.ic_x_as_below
-                        else     -> app.aaps.core.objects.R.drawable.ic_x_swap_vert
+                        else       -> app.aaps.core.objects.R.drawable.ic_x_swap_vert
                     }
                 }
                     ?: app.aaps.core.objects.R.drawable.ic_x_swap_vert
@@ -319,7 +368,7 @@ class Widget : AppWidgetProvider() {
         val ratioUsed = request?.autosensResult?.ratio ?: 1.0
         if (variableSens != isfMgdl && variableSens != 0.0 && isfMgdl != null) {
             val overViewText: ArrayList<String> = ArrayList()
-            if (ratioUsed != 1.0 && ratioUsed != lastAutosensData?.autosensResult?.ratio) overViewText.add(rh.gs(app.aaps.core.ui.R.string.algorithm_short,ratioUsed * 100))
+            if (ratioUsed != 1.0 && ratioUsed != lastAutosensData?.autosensResult?.ratio) overViewText.add(rh.gs(app.aaps.core.ui.R.string.algorithm_short, ratioUsed * 100))
             overViewText.add(
                 String.format(
                     Locale.getDefault(), "%1$.1f→%2$.1f",

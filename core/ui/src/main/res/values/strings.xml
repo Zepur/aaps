@@ -122,6 +122,7 @@
     <string name="notconfigured">Not configured</string>
     <string name="loopsuspended">Loop suspended</string>
     <string name="trend_arrow">Trend arrow</string>
+    <string name="bg_as_img">BG as img</string>
     <string name="a11y_autosens_label">Auto sens</string>
     <string name="required">req</string>
     <string name="a11y_arrow_double_down">falling rapidly</string>
