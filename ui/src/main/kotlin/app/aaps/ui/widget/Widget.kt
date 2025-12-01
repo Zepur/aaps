@@ -6,15 +6,17 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.res.Resources
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.os.Handler
 import android.os.HandlerThread
+import android.util.LruCache
 import android.view.View
 import android.widget.RemoteViews
+import androidx.core.content.res.ResourcesCompat
 import app.aaps.core.data.model.GlucoseUnit
 import app.aaps.core.interfaces.aps.IobTotal
 import app.aaps.core.interfaces.aps.Loop
@@ -146,50 +148,6 @@ class Widget : AppWidgetProvider() {
         }
     }
 
-    private fun displayBg(views: RemoteViews, bg: Double) {
-        val typeface = Resources.getSystem().getFont(R.font.khand_variable)
-
-        // Use the profileUtil to format the BG value consistently with the rest of the app
-        val text = profileUtil.fromMgdlToStringInUnits(bg)
-
-        val paint = Paint().apply {
-            this.typeface = typeface
-            this.textSize = 162f // The size you want
-            this.color = Color.WHITE // This should probably be a theme attribute for flexibility
-            this.isAntiAlias = true
-        }
-
-        // 1. Create a Rect to hold the text's dimensions
-        val bounds = Rect()
-
-        // 2. Measure the text using the paint object
-        paint.getTextBounds(text, 0, text.length, bounds)
-
-        // 3. Use the measured bounds for the bitmap's dimensions
-        val width = bounds.width()
-        val height = bounds.height()
-
-        // 4. Calculate the correct coordinates for drawing the text.
-        // This positions the text at the top-left of the bitmap.
-        val x = -bounds.left.toFloat()
-        val y = -bounds.top.toFloat()
-
-        // Avoid creating a 0x0 bitmap, which would cause a crash
-        if (width <= 0 || height <= 0) return
-
-        // Create a bitmap and draw the text onto it
-        val bitmap = createBitmap(width, height)
-        val canvas = Canvas(bitmap)
-        canvas.drawText(text, x, y, paint)
-
-        // Set the generated bitmap on an ImageView in your widget
-        views.setImageViewBitmap(R.id.bg_img, bitmap)
-
-        // Hide the original TextView and show the new ImageView
-        views.setViewVisibility(R.id.bg, View.GONE)
-        views.setViewVisibility(R.id.bg_img, View.VISIBLE)
-    }
-
     private fun updateBg(views: RemoteViews) {
         views.setTextViewText(
             R.id.bg,
@@ -229,9 +187,7 @@ class Widget : AppWidgetProvider() {
         else views.setInt(R.id.bg, "setPaintFlags", Paint.ANTI_ALIAS_FLAG)
 
         views.setTextViewText(R.id.time_ago, dateUtil.minAgo(rh, lastBgData.lastBg()?.timestamp))
-        //views.setTextViewText(R.id.time_ago_short, "(" + dateUtil.minAgoShort(overviewData.lastBg?.timestamp) + ")")
-
-        displayBg(views, lastBgData.lastBg()?.value ?: 0.0)
+        // views.setTextViewText(R.id.time_ago_short, "(" + dateUtil.minAgoShort(overviewData.lastBg?.timestamp) + ")")
     }
 
     private fun updateTemporaryBasal(views: RemoteViews) {
