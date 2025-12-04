@@ -8,7 +8,7 @@
     <color name="palette1">#2176AE</color>
 
     <color name="basalLimitColor">@color/warning</color>
-    <color name="accent">#F34874</color>
+    <color name="accent">@color/brightRed</color>
     <color name="progressbarColor">@color/accent</color>
 
     <color name="gradient_dark">@color/grad_blue_dark</color>
@@ -32,7 +32,7 @@
     <!--    <color name="yellow">#F9F871</color>-->
     <color name="yellow">#e3f0ff</color>
     <color name="brightYellow">#FFFF00</color>
-    <color name="brightRed">#FF5E99</color>
+    <color name="brightRed">#F34874</color>
     <color name="dropDownBlurple">#3C385B</color>
     <color name="plusMinusButtonColor">@color/coldBlueWhite</color>
     <color name="tabIndicatorColor">@color/coldBlueWhite</color>

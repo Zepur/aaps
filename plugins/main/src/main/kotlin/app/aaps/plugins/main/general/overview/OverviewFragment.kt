@@ -606,8 +606,8 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             if (loop.isDisconnected || !pump.isInitialized() || pump.isSuspended()) {
                 setRibbon(
                     binding.buttonsLayout.insulinButton,
-                    app.aaps.core.ui.R.attr.ribbonTextWarningColor,
-                    app.aaps.core.ui.R.attr.ribbonWarningColor,
+                    app.aaps.core.ui.R.attr.icFadeColor,
+                    app.aaps.core.ui.R.attr.highColor,
                     rh.gs(app.aaps.core.ui.R.string.overview_insulin_label)
                 )
             } else {
