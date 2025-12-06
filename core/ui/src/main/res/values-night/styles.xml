@@ -533,8 +533,8 @@
         <item name="progressDrawable">@drawable/custom_prog_hor_material</item>
         <item name="indeterminateDrawable">@drawable/custom_progress_indeterminate_hor_mat</item>
         <item name="android:tint">@color/gradient_dark</item>
-        <item name="minHeight">16dip</item>
-        <item name="maxHeight">16dip</item>
+        <item name="minHeight">18dip</item>
+        <item name="maxHeight">18dip</item>
     </style>
 
 </resources>
