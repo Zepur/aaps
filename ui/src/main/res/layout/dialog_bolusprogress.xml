@@ -4,7 +4,10 @@
     style="@style/StyleDialog"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".dialogs.BolusProgressDialog">
+    tools:context=".dialogs.BolusProgressDialog"
+    app:carbon_cornerRadius="3dp"
+    app:carbon_elevation="8dp"
+    app:carbon_elevationShadowColor="@color/brightRed">
 
     <RelativeLayout
         style="@style/StyleDialogHeader"
