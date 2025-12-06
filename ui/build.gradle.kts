@@ -26,4 +26,6 @@ dependencies {
 
     ksp(libs.com.google.dagger.compiler)
     ksp(libs.com.google.dagger.android.processor)
+    
+    api("tk.zielony:carbon:0.16.0.1")
 }
