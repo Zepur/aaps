@@ -521,13 +521,14 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
 
             R.id.temp_target         -> v.performClick()
             R.id.base_basal_icon      -> activity?.let { activity ->
-                binding.apsReasonText.text = "ok I pressed it. now what?"
                 if (loop.isDisconnected) OKDialog.show(activity, rh.gs(R.string.not_available_full), rh.gs(R.string.smscommunicator_pump_disconnected))
-                else
+                else {
+                    binding.apsReasonText.text = "ok I pressed it. now what?"
                     protectionCheck.queryProtection(
                         activity,
                         ProtectionCheck.Protection.BOLUS,
                         UIRunnable { uiInteraction.runProfileSwitchDialog(childFragmentManager) })
+                }
             }
 
         }

@@ -479,4 +479,7 @@ sealed class ProfileSealed(
 
     private fun toMmol(value: Double, units: GlucoseUnit): Double =
         if (units == GlucoseUnit.MMOL) value else value * GlucoseUnit.MGDL_TO_MMOLL
+
+    fun round(value: Double): Double =
+        ((value * 10).toInt().toDouble() / 10)
 }
