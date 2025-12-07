@@ -520,7 +520,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             }
 
             R.id.temp_target         -> v.performClick()
-            R.id.basal_layout      -> activity?.let { activity ->
+            R.id.base_basal_icon      -> activity?.let { activity ->
                 binding.apsReasonText.text = "ok I pressed it. now what?"
                 if (loop.isDisconnected) OKDialog.show(activity, rh.gs(R.string.not_available_full), rh.gs(R.string.smscommunicator_pump_disconnected))
                 else
@@ -845,6 +845,7 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
         val isWidget = binding.root.findViewById<MaterialCardView>(R.id.infoCard) == null
 
         val lastBgColor = if (isWidget) lastBgColorWidget(context) else lastBgData.lastBgColor(context)
+        binding.apsReasonText.text = "$lastBg vs ${profileFunction.getProfile()?.getTargetHighAsMMOL() ?: 134.1}"
         val isActualBg = lastBgData.isActualBg()
         val trendDescription = trendCalculator.getTrendDescription(iobCobCalculator.ads)
         val trendArrow = trendCalculator.getTrendArrow(iobCobCalculator.ads)
