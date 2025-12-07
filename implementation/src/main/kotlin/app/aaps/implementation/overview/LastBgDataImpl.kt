@@ -33,12 +33,12 @@ class LastBgDataImpl @Inject constructor(
 
     override fun isLow(): Boolean =
         lastBg()?.let { lastBg ->
-            lastBg.valueToUnits(profileFunction.getUnits()) < (profileFunction.getProfile()?.getTargetLowMgdl() ?: 84.9)
+            lastBg.valueToUnits(profileFunction.getUnits()) < (profileFunction.getProfile()?.getTargetLowAsMMOL() ?: 4.8)
         } == true
 
     override fun isHigh(): Boolean =
         lastBg()?.let { lastBg ->
-            lastBg.valueToUnits(profileFunction.getUnits()) > (profileFunction.getProfile()?.getTargetHighMgdl() ?: 134.1)
+            lastBg.valueToUnits(profileFunction.getUnits()) > (profileFunction.getProfile()?.getTargetHighAsMMOL() ?: 7.4)
         } == true
 
     @ColorInt
