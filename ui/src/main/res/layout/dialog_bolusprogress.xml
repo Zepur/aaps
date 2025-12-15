@@ -2,7 +2,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/StyleDialog"
-    android:background="@drawable/dialog_insulin_background_reversed"
+    android:background="@drawable/dialog_insulin_background_reverse"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     tools:context=".dialogs.BolusProgressDialog">
