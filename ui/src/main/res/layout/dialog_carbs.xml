@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:focusableInTouchMode="true"
-    android:background="@drawable/gradback_card"
+    android:background="@drawable/dialog_insulin_background"
     tools:context=".dialogs.CarbsDialog">
 
     <LinearLayout
