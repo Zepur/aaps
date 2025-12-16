@@ -5,7 +5,6 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/dialog_insulin_background_reverse"
-    android:paddingBottom="20dp"
     tools:context=".dialogs.BolusProgressDialog">
 
     <RelativeLayout
@@ -83,11 +82,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:paddingLeft="30dp"
-        android:paddingTop="10dp"
-        android:paddingRight="30dp"
-        android:paddingBottom="10dp"
         android:layout_marginTop="30dp"
+        android:layout_marginBottom="30dp"
         android:text="@string/stop" />
 
 </LinearLayout>
