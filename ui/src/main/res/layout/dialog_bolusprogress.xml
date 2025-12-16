@@ -2,9 +2,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/StyleDialog"
-    android:background="@drawable/dialog_insulin_background_reverse"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/dialog_insulin_background_reverse"
+    android:paddingBottom="20dp"
     tools:context=".dialogs.BolusProgressDialog">
 
     <RelativeLayout
@@ -49,7 +50,7 @@
         android:layout_gravity="center_horizontal"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"
-        tools:text="Delivering 1.9U"/>
+        tools:text="Delivering 1.9U" />
 
     <TextView
         android:id="@+id/stop_pressed"
@@ -68,22 +69,25 @@
         style="@style/custom_hor_prog_bar"
         android:layout_width="match_parent"
         android:layout_height="20dp"
-        android:layout_marginStart="5dp"
+        android:layout_marginStart="2dp"
         android:layout_marginTop="20dp"
-        android:layout_marginEnd="5dp"
+        android:layout_marginEnd="2dp"
         android:maxHeight="5dp"
         android:minHeight="3dp"
         android:scaleY="5"
         tools:progress="50" />
 
     <com.google.android.material.button.MaterialButton
-        style="@style/GrayButton"
         android:id="@+id/stop"
+        style="@style/GrayButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
+        android:paddingLeft="30dp"
+        android:paddingTop="10dp"
+        android:paddingRight="30dp"
+        android:paddingBottom="10dp"
         android:layout_marginTop="30dp"
-        android:layout_marginBottom="20dp"
         android:text="@string/stop" />
 
 </LinearLayout>

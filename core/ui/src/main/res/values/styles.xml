@@ -334,7 +334,7 @@
 
     <style name="StyleDialog">
         <item name="android:padding">0dp</item>
-        <item name="android:minWidth">280dp</item>
+        <item name="android:minWidth">260dp</item>
         <item name="android:orientation">vertical</item>
         <item name="android:background">@drawable/gradback_card_reverse</item>
     </style>
