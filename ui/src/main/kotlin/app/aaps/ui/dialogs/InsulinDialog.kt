@@ -118,7 +118,7 @@ class InsulinDialog : DialogFragmentWithDate() {
     ): View {
         onCreateViewGeneral()
         _binding = DialogInsulinBinding.inflate(inflater, container, false)
-        binding.root.background = BackgroundProvider.createDialogBackground(requireContext())
+        binding.root.background = BackgroundProvider.createDialogBackgroundWithBorder(requireContext())
         return binding.root
     }
 

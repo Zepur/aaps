@@ -99,7 +99,7 @@ class TreatmentDialog : DialogFragmentWithDate() {
     ): View {
         onCreateViewGeneral()
         _binding = DialogTreatmentBinding.inflate(inflater, container, false)
-        binding.root.background = BackgroundProvider.createDialogBackground(requireContext())
+        binding.root.background = BackgroundProvider.createDialogBackgroundWithBorder(requireContext())
         return binding.root
     }
 
