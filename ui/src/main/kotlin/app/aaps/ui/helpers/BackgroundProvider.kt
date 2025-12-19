@@ -71,7 +71,8 @@ object BackgroundProvider {
         val drawable = createDialogBackground(context)
 
         // Now, add a border to it.
-        drawable.setStroke(4, ContextCompat.getColor(context, app.aaps.core.ui.R.color.brightRed))
+        drawable.setStroke(6, ContextCompat.getColor(context, app.aaps.core.ui.R.color.brightRed))
+        drawable.cornerRadius = 8f
 
         return drawable
     }

@@ -682,12 +682,12 @@
         <LinearLayout
             android:id="@+id/done_background"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:background="@android:color/transparent"
             android:orientation="horizontal"
-            android:paddingStart="5dp"
-            android:paddingEnd="5dp">
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp">
 
             <CheckBox
                 android:id="@+id/calculation_checkbox"
@@ -696,6 +696,7 @@
                 android:layout_height="fill_parent"
                 android:layout_gravity="center_vertical"
                 android:checked="false"
+                android:visibility="gone"
                 android:contentDescription="@string/show_calculation"
                 android:drawableEnd="@drawable/ic_visibility" />
 
