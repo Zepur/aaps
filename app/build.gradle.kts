@@ -120,10 +120,11 @@ android {
             manifestPlaceholders["appIconRound"] = "@null"
         }
         create("aapsclient") {
+            manifestPlaceholders += mapOf()
             applicationId = "info.nightscout.aapsclient"
             dimension = "standard"
             resValue("string", "app_name", "AAPSClient")
-            versionName = Versions.appVersion + "-aapsclient"
+            versionName = rootProject.extra["aapsclientVersionName"] as String
             manifestPlaceholders["appIcon"] = "@mipmap/ic_yellowowl"
             manifestPlaceholders["appIconRound"] = "@mipmap/ic_yellowowl"
         }

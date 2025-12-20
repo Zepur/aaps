@@ -26,6 +26,7 @@ plugins {
     alias(libs.plugins.moduleDependencyGraph)
     alias(libs.plugins.ksp)
 }
+val aapsclientVersionName by extra("zep_0.4.5")
 
 allprojects {
     repositories {
