@@ -245,6 +245,10 @@
             android:gravity="center"
             android:textStyle="normal"
             android:textSize="167sp"
+            android:shadowColor="@color/coldBlueWhite"
+            android:shadowRadius="6"
+            android:shadowDx="0"
+            android:shadowDy="0"
             tools:ignore="HardcodedText"
             tools:text="00.0" />
 
