@@ -1,4 +1,3 @@
-import java.io.ByteArrayOutputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 
@@ -120,13 +119,11 @@ android {
             manifestPlaceholders["appIconRound"] = "@null"
         }
         create("aapsclient") {
-            manifestPlaceholders += mapOf()
+            manifestPlaceholders += mapOf("appIcon" to "@mipmap/ic_yellowowl", "appIconRound" to "@mipmap/ic_yellowowl")
             applicationId = "info.nightscout.aapsclient"
             dimension = "standard"
             resValue("string", "app_name", "AAPSClient")
             versionName = rootProject.extra["aapsclientVersionName"] as String
-            manifestPlaceholders["appIcon"] = "@mipmap/ic_yellowowl"
-            manifestPlaceholders["appIconRound"] = "@mipmap/ic_yellowowl"
         }
         create("aapsclient2") {
             applicationId = "info.nightscout.aapsclient2"
