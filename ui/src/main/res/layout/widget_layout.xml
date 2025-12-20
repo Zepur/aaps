@@ -246,7 +246,7 @@
             android:textStyle="normal"
             android:textSize="167sp"
             android:shadowColor="@color/coldBlueWhite"
-            android:shadowRadius="6"
+            android:shadowRadius="14"
             android:shadowDx="0"
             android:shadowDy="0"
             tools:ignore="HardcodedText"

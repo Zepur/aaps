@@ -126,7 +126,7 @@
                 android:textStyle="bold"
                 android:textSize="142sp"
                 android:shadowColor="@color/coldBlueWhite"
-                android:shadowRadius="3"
+                android:shadowRadius="10"
                 android:shadowDx="0"
                 android:shadowDy="0"
                 tools:ignore="HardcodedText"
