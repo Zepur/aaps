@@ -11,7 +11,7 @@ object Versions {
 
     const val compileSdk = 35
     const val minSdk = 31
-    const val targetSdk = 31
+    const val targetSdk = 33
     const val wearMinSdk = 28
     const val wearTargetSdk = 29
 
