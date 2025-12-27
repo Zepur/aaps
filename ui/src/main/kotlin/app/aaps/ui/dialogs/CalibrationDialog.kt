@@ -49,7 +49,7 @@ class CalibrationDialog : DialogFragmentWithDate() {
     ): View {
         onCreateViewGeneral()
         _binding = DialogCalibrationBinding.inflate(inflater, container, false)
-        binding.root.background = BackgroundProvider.createDialogBackgroundWithBorder(requireContext())
+        binding.root.background = BackgroundProvider.createDialogBackground(requireContext())
         return binding.root
     }
 

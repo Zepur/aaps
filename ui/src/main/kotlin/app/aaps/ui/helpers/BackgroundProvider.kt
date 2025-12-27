@@ -65,15 +65,4 @@ object BackgroundProvider {
             setColors(backgroundColors, positions)
         }
     }
-
-    fun createDialogBackgroundWithBorder(context: Context): GradientDrawable {
-        // First, create the standard dialog background by calling the existing function.
-        val drawable = createDialogBackground(context)
-
-        // Now, add a border to it.
-        drawable.setStroke(8, ContextCompat.getColor(context, app.aaps.core.ui.R.color.brightRed))
-        drawable.cornerRadius = 6f
-
-        return drawable
-    }
 }
