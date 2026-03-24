@@ -57,13 +57,16 @@ import app.aaps.core.interfaces.queue.CommandQueue
 import app.aaps.core.interfaces.resources.ResourceHelper
 import app.aaps.core.interfaces.rx.AapsSchedulers
 import app.aaps.core.interfaces.rx.bus.RxBus
+import app.aaps.core.interfaces.pump.BolusProgressData
 import app.aaps.core.interfaces.rx.events.EventAcceptOpenLoopChange
 import app.aaps.core.interfaces.rx.events.EventBucketedDataCreated
+import app.aaps.core.interfaces.rx.events.EventDismissBolusProgressIfRunning
 import app.aaps.core.interfaces.rx.events.EventEffectiveProfileSwitchChanged
 import app.aaps.core.interfaces.rx.events.EventExtendedBolusChange
 import app.aaps.core.interfaces.rx.events.EventInitializationChanged
 import app.aaps.core.interfaces.rx.events.EventMobileToWear
 import app.aaps.core.interfaces.rx.events.EventNewOpenLoopNotification
+import app.aaps.core.interfaces.rx.events.EventOverviewBolusProgress
 import app.aaps.core.interfaces.rx.events.EventPreferenceChange
 import app.aaps.core.interfaces.rx.events.EventPumpStatusChanged
 import app.aaps.core.interfaces.rx.events.EventRefreshOverview
@@ -176,6 +179,9 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
     private var carbAnimation: AnimationDrawable? = null
     private var lastUserAction = ""
 
+    private var bolusAmount = 0.0
+    private var bolusId = 0L
+
     private var _binding: OverviewFragmentBinding? = null
 
     private val wordPlay by lazy { WordPlay() }
@@ -258,6 +264,14 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
         binding.infoLayout.apsMode.setOnClickListener(this)
         binding.infoLayout.apsMode.setOnLongClickListener(this)
         binding.apsReasonText.setOnClickListener(this)
+        binding.bolusProgressStop.setOnClickListener {
+            aapsLogger.debug(LTag.UI, "Stop bolus delivery button pressed (overview banner)")
+            BolusProgressData.stopPressed = true
+            binding.bolusProgressStopPressed.visibility = View.VISIBLE
+            binding.bolusProgressStop.visibility = View.INVISIBLE
+            uel.log(Action.CANCEL_BOLUS, Sources.Overview)
+            commandQueue.cancelAllBoluses(bolusId)
+        }
     }
 
     @Synchronized
@@ -359,6 +373,19 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             .observeOn(aapsSchedulers.main)
             .filter { it.reason.contains("BG too low") }
             .subscribe({ event -> updateFunText(event.reason) }, fabricPrivacy::logException)
+        disposable += rxBus
+            .toObservable(EventOverviewBolusProgress::class.java)
+            .observeOn(aapsSchedulers.main)
+            .subscribe({ updateBolusProgress(it) }, fabricPrivacy::logException)
+        disposable += rxBus
+            .toObservable(EventDismissBolusProgressIfRunning::class.java)
+            .observeOn(aapsSchedulers.main)
+            .subscribe({ hideBolusProgressBanner() }, fabricPrivacy::logException)
+        if (BolusProgressData.bolusEnded || !commandQueue.bolusInQueue()) {
+            binding.bolusProgressCard.visibility = View.GONE
+            binding.bolusProgressStop.visibility = View.VISIBLE
+            binding.bolusProgressStopPressed.visibility = View.GONE
+        }
         refreshLoop = Runnable {
             refreshAll()
             handler.postDelayed(refreshLoop, 60 * 1000L)
@@ -520,14 +547,13 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             }
 
             R.id.temp_target         -> v.performClick()
-            R.id.base_basal_icon     -> activity?.let { activity ->
+            R.id.basal_layout      -> activity?.let { activity ->
                 if (loop.isDisconnected) OKDialog.show(activity, rh.gs(R.string.not_available_full), rh.gs(R.string.smscommunicator_pump_disconnected))
-                else {
+                else
                     protectionCheck.queryProtection(
                         activity,
                         ProtectionCheck.Protection.BOLUS,
                         UIRunnable { uiInteraction.runProfileSwitchDialog(childFragmentManager) })
-                }
             }
 
         }
@@ -914,18 +940,6 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
             binding.infoLayout.baseBasal.setTextColor(temporaryBasalColor)
             binding.infoLayout.baseBasalIcon.setImageResource(temporaryBasalIcon)
             binding.infoLayout.basalLayout.setOnClickListener { activity?.let { OKDialog.show(it, rh.gs(app.aaps.core.ui.R.string.basal), temporaryBasalDialogText) } }
-            binding.infoLayout.basalLayout.setOnLongClickListener {
-                activity?.let { activity ->
-                    if (loop.isDisconnected) OKDialog.show(activity, rh.gs(R.string.not_available_full), rh.gs(R.string.smscommunicator_pump_disconnected))
-                    else {
-                        protectionCheck.queryProtection(
-                            activity,
-                            ProtectionCheck.Protection.BOLUS,
-                            UIRunnable { uiInteraction.runProfileSwitchDialog(childFragmentManager) })
-                    }
-                }
-                true
-            }
         }
     }
 
@@ -1206,6 +1220,32 @@ class OverviewFragment : DaggerFragment(), View.OnClickListener, OnLongClickList
                 }
             }
 
+        }
+    }
+
+    private fun updateBolusProgress(ev: EventOverviewBolusProgress) {
+        _binding ?: return
+        val treatment = ev.t ?: return
+        if (treatment.isSMB) return
+
+        bolusAmount = treatment.insulin
+        bolusId = treatment.id
+        binding.bolusProgressCard.visibility = View.VISIBLE
+        binding.bolusProgressTitle.text = rh.gs(app.aaps.core.ui.R.string.goingtodeliver, treatment.insulin)
+        binding.bolusProgressStatus.text = ev.status
+        binding.bolusProgressBar.progress = ev.percent
+
+        if (ev.percent == 100) {
+            handler.postDelayed({ hideBolusProgressBanner() }, 5000)
+        }
+    }
+
+    private fun hideBolusProgressBanner() {
+        runOnUiThread {
+            _binding ?: return@runOnUiThread
+            binding.bolusProgressCard.visibility = View.GONE
+            binding.bolusProgressStop.visibility = View.VISIBLE
+            binding.bolusProgressStopPressed.visibility = View.GONE
         }
     }
 
